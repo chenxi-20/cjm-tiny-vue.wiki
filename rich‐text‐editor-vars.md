@@ -1,0 +1,26 @@
+.component-css-vars-rich-text-editor() {
+  // 边框色
+  --ti-rich-text-editor-box-border-color: var(--ti-common-color-line-normal);
+  // 没用(hide)
+  --ti-rich-text-editor-box-outline-hover-color: var(--ti-common-color-line-hover);
+  // 选中或悬浮头部图标色
+  --ti-rich-text-editor-button-hover: var(--ti-common-color-icon-hover);
+  // 没用(hide)
+  --ti-rich-text-editor-button-active: var(--ti-common-color-icon-active);
+  // 没有效果(hide)
+  --ti-rich-text-editor-button-disabled-text-color: var(--ti-common-color-icon-disabled);
+  // 没用(hide)
+  --ti-rich-text-editor-poplist-item-selected-bg-color: var(--ti-common-color-selected-background);
+  // 没用(hide)
+  --ti-rich-text-editor-poplist-item-selected-text-color: var(--ti-common-color-selected-text-color);
+  // 头部图标弹出下拉框背景色
+  --ti-rich-text-editor-options-bg-color: var(--ti-common-color-bg-white-normal);
+  // 头部图标弹出下拉框阴影
+  --ti-rich-text-editor-options-box-shadow: var(--ti-common-shadow-2-down);
+  // 头部图标弹出下拉框圆角
+  --ti-rich-text-editor-options-border-radius: var(--ti-common-border-radius-normal);
+  // 没用(hide)
+  --ti-rich-text-editor-options-item-padding: var(--ti-common-space-6) var(--ti-common-space-5x);
+  // 头部图标弹出下拉框选项悬浮文本色
+  --ti-rich-text-editor-options-item-hover-color: var(--ti-common-color-icon-hover);
+}
