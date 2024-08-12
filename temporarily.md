@@ -1,24 +1,63 @@
-{
-  "name": "@opentiny/vue-anchor",
-  "type": "module",
-  "version": "3.18.0",
-  "description": "",
-  "license": "MIT",
-  "sideEffects": false,
-  "main": "lib/index.js",
-  "module": "index.ts",
-  "scripts": {
-    "build": "pnpm -w build:ui $npm_package_name",
-    "//postversion": "pnpm build"
+<script lang="tsx">
+import { props, setup, $prefix, defineComponent } from '@opentiny/vue-common'
+import { renderless, api } from '@opentiny/vue-renderless/anchor/vue'
+import { AutoTip } from '@opentiny/vue-directive'
+import type { IAnchorApi } from '@opentiny/vue-renderless/types/anchor.type'
+
+export default defineComponent({
+  name: $prefix + 'Anchor',
+  directives: { AutoTip },
+  props: [...props, 'isAffix', 'links', 'containerId', 'markClass', 'type'],
+  emits: ['linkClick', 'onChange', 'change'], // deprecated v3.12.0废弃，v3.17.0移除onChange 事件
+  setup(props, context) {
+    return setup({ props, context, renderless, api }) as unknown as IAnchorApi
   },
-  "dependencies": {
-    "@opentiny/vue-common": "workspace:~",
-    "@opentiny/vue-directive": "workspace:~",
-    "@opentiny/vue-renderless": "workspace:~",
-    "@opentiny/vue-theme": "workspace:~"
-  },
-  "devDependencies": {
-    "@opentiny-internal/vue-test-utils": "workspace:*",
-    "vitest": "^0.31.0"
+  render() {
+    const {
+      isAffix,
+      links,
+      linkClick,
+      state: { currentLink },
+      type
+    } = this
+    const anchorClass = 'tiny-anchor'
+
+    const renderLinks = (links) =>
+      Array.isArray(links)
+        ? links.map((item) => (
+            <div class={`${anchorClass}-link`} key={item.key}>
+              <a
+                href={item.link}
+                class={[`${anchorClass}-link-title`, currentLink === item.link && `${anchorClass}-link-title--active`]}
+                onClick={(e) => linkClick(e, item)}
+                ref={item.link}
+                v-auto-tip>
+                {item.title}
+              </a>
+              {item.children ? renderLinks(item.children) : null}
+            </div>
+          ))
+        : null
+
+    const renderMask = <div class={`${anchorClass}-link-mask`} ref="maskRef"></div>
+
+    const renderOrbit = (
+      <div class={`${anchorClass}-orbit`}>
+        <div class={`${anchorClass}-orbit-skid`} ref="skidRef"></div>
+      </div>
+    )
+
+    return (
+      <div
+        class={[isAffix ? `${anchorClass}__affix` : '', `${anchorClass}__wrapper`, `tiny-anchor__${type}`]}
+        ref="anchorWrapRef">
+        <div class={anchorClass} ref="anchorRef">
+          {type === 'line' && renderMask}
+          {type === 'line' && renderOrbit}
+          {links && renderLinks(links)}
+        </div>
+      </div>
+    )
   }
-}
+})
+</script>
