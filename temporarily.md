@@ -1,237 +1,151 @@
 /**
- * Copyright (c) 2022 - present TinyVue Authors.
- * Copyright (c) 2022 - present Huawei Cloud Computing Technologies Co., Ltd.
- *
- * Use of this source code is governed by an MIT-style license.
- *
- * THE OPEN SOURCE SOFTWARE IN THIS PRODUCT IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL,
- * BUT WITHOUT ANY WARRANTY, WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR
- * A PARTICULAR PURPOSE. SEE THE APPLICABLE LICENSES FOR MORE DETAILS.
- *
- */
-import type { IAnchorRenderlessParams, IAnchorLinkItem } from '@/types'
-import { addClass, removeClass } from '../common/deps/dom'
+* Copyright (c) 2022 - present TinyVue Authors.
+* Copyright (c) 2022 - present Huawei Cloud Computing Technologies Co., Ltd.
+*
+* Use of this source code is governed by an MIT-style license.
+*
+* THE OPEN SOURCE SOFTWARE IN THIS PRODUCT IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL,
+* BUT WITHOUT ANY WARRANTY, WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR
+* A PARTICULAR PURPOSE. SEE THE APPLICABLE LICENSES FOR MORE DETAILS.
+*
+*/
 
-export const setFixAnchor =
-  ({ vm, props }: Pick<IAnchorRenderlessParams, 'vm' | 'props'>) =>
-  () => {
-    const { anchorWrapRef } = vm.$refs
-    if (anchorWrapRef && props.isAffix) {
-      const { top } = anchorWrapRef.getBoundingClientRect()
-      anchorWrapRef.style.top = `${top}px`
-    }
+@import '../custom.less';
+
+@anchor-prefix-cls: ~'@{css-prefix}anchor';
+
+.@{anchor-prefix-cls} {
+  @apply bg-transparent;
+  @apply w-50;
+  position: relative;
+  @apply text-color-text-primary;
+  @apply text-sm;
+
+  &__affix {
+    position: fixed;
+    z-index: 1;
   }
 
-const setMarkClass = ({ state, props }: Pick<IAnchorRenderlessParams, 'state' | 'props'>) => {
-  const { scrollContainer } = state
-  const { markClass } = props
-  const activeContentEl = scrollContainer.querySelector(`${state.currentLink}`)
-  if (markClass) {
-    addClass(activeContentEl, markClass)
-    setTimeout(() => {
-      removeClass(activeContentEl, markClass)
-    }, 1000)
-  }
-}
-
-export const setScrollContainer =
-  ({ state, api }: Pick<IAnchorRenderlessParams, 'state' | 'api'>) =>
-  (cb: Function | null = null) => {
-    const currentContainer = api.getContainer()
-    const { scrollContainer } = state
-    if (scrollContainer !== currentContainer) {
-      state.scrollContainer = currentContainer
-      cb && cb()
-    }
-  }
-
-const updateSkidPosition = ({ vm, state, emit }: Pick<IAnchorRenderlessParams, 'vm' | 'state' | 'emit'>) => {
-  const { currentLink } = state
-  const activeEl = vm.$refs[currentLink]
-  const { skidRef, maskRef, anchorRef } = vm.$refs
-
-  if (!activeEl) {
-    return
-  }
-
-  emit('change', currentLink)
-  emit('onChange', currentLink) // deprecated 原事件onChange v3.12.0废弃，v3.17.0移除；移除原因：命名规范
-
-  if (!anchorRef || !skidRef || !maskRef) {
-    return
-  }
-
-  const { offsetHeight, offsetWidth } = activeEl
-  const { top: linkTitleClientTop, left: linkTitleClientLeft } = activeEl.getBoundingClientRect()
-  const { top: anchorClientTop, left: anchorClientLeft } = anchorRef.getBoundingClientRect()
-
-  const offsetTop = linkTitleClientTop - anchorClientTop
-  const offsetLeft = linkTitleClientLeft - anchorClientLeft
-  addClass(skidRef, 'tiny-anchor-orbit-skid--active')
-  skidRef.style.transform = `translateY(${offsetTop}px)`
-  skidRef.style.height = `${offsetHeight}px`
-  if (maskRef) {
-    maskRef.style.transform = `translateY(${offsetTop}px)`
-    maskRef.style.height = `${offsetHeight}px`
-    maskRef.style.maxWidth = `${offsetWidth + offsetLeft}px`
-  }
-}
-
-export const getCurrentAnchor =
-  ({ vm, state, emit }: Pick<IAnchorRenderlessParams, 'vm' | 'state' | 'emit'>) =>
-  (link: string) => {
-    if (state.currentLink === link || state.isScroll) {
-      return
+  &__line {
+    .@{anchor-prefix-cls}-link + .@{anchor-prefix-cls}-link {
+      margin-top: 0.5em;
     }
 
-    state.currentLink = link
-    updateSkidPosition({ vm, state, emit })
-  }
+    .@{anchor-prefix-cls}-link-mask {
+      position: absolute;
+      max-width: 0;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      left: var(--ti-anchor-orbit-width / 2);
+      width: 100%;
+      background-color: var(--ti-anchor-link-mask-bg-color);
+    }
 
-const addObserver = ({ props, state }: Pick<IAnchorRenderlessParams, 'props' | 'state'>) => {
-  const { links } = props
-  const { intersectionObserver, expandLink } = state
-  const observer = (list) => {
-    list.forEach((item) => {
-      const link = item.link
-      expandLink[link] = item
-      const linkEl = document.querySelector(link)
-      linkEl && intersectionObserver.observe(linkEl)
-      if (item.children) {
-        observer(item.children)
+    .@{anchor-prefix-cls}-orbit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      @apply w-1;
+      @apply rounded;
+      @apply bg-color-border;
+
+      &-skid {
+        position: absolute;
+        left: 0;
+        @apply w-1;
+        @apply bg-color-brand;
+        @apply rounded;
+        &--active {
+          @apply bg-color-brand;
+        }
       }
-    })
-  }
-  observer(links)
-}
-
-const setCurrentHash = ({ state }: Pick<IAnchorRenderlessParams, 'state'>): boolean => {
-  if (state.currentHash !== location.hash) {
-    state.currentHash = location.hash
-    return true
-  }
-  return false
-}
-
-// 处理滚动结束
-export const handleScroll = (state: IAnchorRenderlessParams['state']) => () => {
-  clearTimeout(state.scrollTimer)
-  state.scrollTimer = window.setTimeout(() => {
-    state.isScroll = false
-    clearTimeout(state.scrollTimer)
-  }, 200)
-}
-
-// 设置滚动偏移量
-const setChildOffsetTop = ({ state, props }: Pick<IAnchorRenderlessParams, 'state' | 'props'>) => {
-  state.offsetTop = document.querySelector(props.links[0].link)?.offsetTop || 0
-}
-
-export const getContainer =
-  ({ props }: Pick<IAnchorRenderlessParams, 'props'>) =>
-  (): Element =>
-    (props.containerId && document.querySelector(props.containerId)) || document.body
-
-export const mounted =
-  ({ state, api, props, nextTick }: Pick<IAnchorRenderlessParams, 'state' | 'api' | 'props' | 'nextTick'>) =>
-  () => {
-    nextTick(() => {
-      api.setScrollContainer()
-      api.setFixAnchor()
-      api.onItersectionObserver()
-      setCurrentHash({ state })
-      setChildOffsetTop({ state, props })
-    })
-  }
-
-export const updated =
-  ({ api }: Pick<IAnchorRenderlessParams, 'api'>) =>
-  () => {
-    const cb = api.onItersectionObserver
-    api.setScrollContainer(cb)
-  }
-
-export const unmounted =
-  ({ state, api }: Pick<IAnchorRenderlessParams, 'state' | 'api'>) =>
-  () => {
-    const { intersectionObserver } = state
-    intersectionObserver.disconnect()
-    if (state.scrollContainer) {
-      state.scrollContainer.removeEventListener('scroll', api.handleScroll())
     }
   }
 
-export const onItersectionObserver =
-  ({ state, props, api, vm, emit }: Pick<IAnchorRenderlessParams, 'state' | 'props' | 'api' | 'vm' | 'emit'>) =>
-  () => {
-    const { expandLink, scrollContainer } = state
-    state.currentLink && updateSkidPosition({ vm, state, emit })
-    state.intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        const { top } = scrollContainer.getBoundingClientRect()
-        const scrollStartTop = top + state.offsetTop
-        entries.forEach((item) => {
-          const key = item.target.id
-          state.observerLinks[key] = item
-        })
-
-        // 判断hash值变化
-        if (state.currentHash !== location.hash) {
-          state.currentHash = location.hash
-          state.currentLink = state.currentHash
-          updateSkidPosition({ vm, state, emit })
-          return
-        }
-
-        if (state.isScroll) {
-          api.handleScroll()
-          return
-        }
-
-        for (let key in state.observerLinks) {
-          if (Object.prototype.hasOwnProperty.call(state.observerLinks, key)) {
-            const item = state.observerLinks[key]
-            if (
-              item.isIntersecting &&
-              item.intersectionRatio >= 0 &&
-              item.target.getBoundingClientRect().top < scrollStartTop
-            ) {
-              const link = `#${item.target.id}`
-              if (!expandLink[link].children) {
-                api.getCurrentAnchor(link)
-                break
-              } else {
-                api.getCurrentAnchor(link)
-              }
-            }
-          }
-        }
-      },
-      { root: scrollContainer, threshold: [0, 0.25, 0.5, 1] }
-    )
-
-    addObserver({ props, state })
+  &-link-title:hover {
+    @apply text-color-brand;
   }
 
-export const linkClick =
-  ({ state, vm, emit, props, api }: Pick<IAnchorRenderlessParams, 'state' | 'vm' | 'emit' | 'props' | 'api'>) =>
-  (e: Event, item: IAnchorLinkItem) => {
-    state.isScroll = true
-    const { link, title } = item
-    const emitLink = { link, title }
-    emit('linkClick', e, emitLink)
+  &-link {
+    @apply ml-4;
+    cursor: pointer;
+    @apply leading-9;
 
-    const isChangeHash = setCurrentHash({ state })
-    const { scrollContainer } = state
-    state.currentLink = link
-    updateSkidPosition({ vm, state, emit })
-    setMarkClass({ state, props })
-
-    if (scrollContainer && scrollContainer !== document.body && !isChangeHash) {
-      const linkEl = scrollContainer.querySelector(item.link) as HTMLElement
-      const top = linkEl?.offsetTop - scrollContainer.offsetTop + 2 // 修复横向锚点无法滚动到顶部
-      const param = { top, left: 0, behavior: 'smooth' } as ScrollToOptions
-      scrollContainer?.scrollTo(param)
-      scrollContainer?.addEventListener('scroll', api.handleScroll())
+    &-title {
+      display: block;
+      max-width: 100%;
+      padding: var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-right)
+        var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-left);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      @apply text-color-text-primary;
+      @apply whitespace-nowrap;
+      &&--active {
+        @apply text-color-brand;
+      }
     }
   }
+
+  &__dot {
+    width: 160px;
+
+    .@{anchor-prefix-cls} {
+      padding: 0 16px;
+    }
+
+    .@{anchor-prefix-cls}-link {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+
+    .@{anchor-prefix-cls}-link-title {
+      padding-left: 16px;
+      padding-right: 0;
+      -webkit-line-clamp: 2;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 8px;
+        height: 8px;
+        border: 1px solid var(--ti-anchor-dot-border-color);
+        position: absolute;
+        border-radius: 50%;
+        left: 0px;
+        top: 6px;
+      }
+
+      &:after {
+        content: '';
+        display: block;
+        width: 1px;
+        background-color: var(--color-border-base);
+        @apply bg-color-bg-2;
+        position: absolute;
+        border-radius: 50%;
+        left: 3.5px;
+        top: 20px;
+        bottom: -18px;
+      }
+
+      &:hover,
+      &--active {
+        color: var(--ti-anchor-link-active-text-color);
+
+        &:before {
+          border-color: var(--ti-anchor-link-active-text-color);
+          opacity: 1;
+        }
+      }
+    }
+
+    .@{anchor-prefix-cls}-link:last-child > .@{anchor-prefix-cls}-link-title:after {
+      display: none;
+    }
+  }
+}
