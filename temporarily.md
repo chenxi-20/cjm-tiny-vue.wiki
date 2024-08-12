@@ -1,63 +1,151 @@
-<script lang="tsx">
-import { props, setup, $prefix, defineComponent } from '@opentiny/vue-common'
-import { renderless, api } from '@opentiny/vue-renderless/anchor/vue'
-import { AutoTip } from '@opentiny/vue-directive'
-import type { IAnchorApi } from '@opentiny/vue-renderless/types/anchor.type'
+/**
+* Copyright (c) 2022 - present TinyVue Authors.
+* Copyright (c) 2022 - present Huawei Cloud Computing Technologies Co., Ltd.
+*
+* Use of this source code is governed by an MIT-style license.
+*
+* THE OPEN SOURCE SOFTWARE IN THIS PRODUCT IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL,
+* BUT WITHOUT ANY WARRANTY, WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR
+* A PARTICULAR PURPOSE. SEE THE APPLICABLE LICENSES FOR MORE DETAILS.
+*
+*/
 
-export default defineComponent({
-  name: $prefix + 'Anchor',
-  directives: { AutoTip },
-  props: [...props, 'isAffix', 'links', 'containerId', 'markClass', 'type'],
-  emits: ['linkClick', 'onChange', 'change'], // deprecated v3.12.0废弃，v3.17.0移除onChange 事件
-  setup(props, context) {
-    return setup({ props, context, renderless, api }) as unknown as IAnchorApi
-  },
-  render() {
-    const {
-      isAffix,
-      links,
-      linkClick,
-      state: { currentLink },
-      type
-    } = this
-    const anchorClass = 'tiny-anchor'
+@import '../custom.less';
 
-    const renderLinks = (links) =>
-      Array.isArray(links)
-        ? links.map((item) => (
-            <div class={`${anchorClass}-link`} key={item.key}>
-              <a
-                href={item.link}
-                class={[`${anchorClass}-link-title`, currentLink === item.link && `${anchorClass}-link-title--active`]}
-                onClick={(e) => linkClick(e, item)}
-                ref={item.link}
-                v-auto-tip>
-                {item.title}
-              </a>
-              {item.children ? renderLinks(item.children) : null}
-            </div>
-          ))
-        : null
+@anchor-prefix-cls: ~'@{css-prefix}anchor';
 
-    const renderMask = <div class={`${anchorClass}-link-mask`} ref="maskRef"></div>
+.@{anchor-prefix-cls} {
+  @apply bg-transparent;
+  @apply w-50;
+  @apply relative;
+  @apply text-color-text-primary;
+  @apply text-sm;
 
-    const renderOrbit = (
-      <div class={`${anchorClass}-orbit`}>
-        <div class={`${anchorClass}-orbit-skid`} ref="skidRef"></div>
-      </div>
-    )
-
-    return (
-      <div
-        class={[isAffix ? `${anchorClass}__affix` : '', `${anchorClass}__wrapper`, `tiny-anchor__${type}`]}
-        ref="anchorWrapRef">
-        <div class={anchorClass} ref="anchorRef">
-          {type === 'line' && renderMask}
-          {type === 'line' && renderOrbit}
-          {links && renderLinks(links)}
-        </div>
-      </div>
-    )
+  &__affix {
+    @apply fixed;
+    z-index: 1;
   }
-})
-</script>
+
+  &__line {
+    .@{anchor-prefix-cls}-link + .@{anchor-prefix-cls}-link {
+      margin-top: 0.5em;
+    }
+
+    .@{anchor-prefix-cls}-link-mask {
+      @apply absolute;
+      @apply max-w-0;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      left: 4px;
+      @apply w-full;
+      background-color: var(--ti-anchor-link-mask-bg-color);
+    }
+
+    .@{anchor-prefix-cls}-orbit {
+      @apply absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      @apply w-1;
+      @apply rounded;
+      @apply bg-color-border;
+
+      &-skid {
+        @apply absolute;
+        left: 0;
+        @apply w-1;
+        @apply bg-color-brand;
+        @apply rounded;
+        &--active {
+          @apply bg-color-brand;
+        }
+      }
+    }
+  }
+
+  &-link-title:hover {
+    @apply text-color-brand;
+  }
+
+  &-link {
+    @apply ml-4;
+    cursor: pointer;
+    @apply leading-9;
+
+    &-title {
+      display: block;
+      @apply max-w-full;
+      padding: var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-right)
+        var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-left);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      @apply text-color-text-primary;
+      @apply whitespace-nowrap;
+      &&--active {
+        @apply text-color-brand;
+      }
+    }
+  }
+
+  &__dot {
+    @apply w-40;
+
+    .@{anchor-prefix-cls} {
+      padding: 0 16px;
+    }
+
+    .@{anchor-prefix-cls}-link {
+      @apply relative;
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+
+    .@{anchor-prefix-cls}-link-title {
+      padding-left: 16px;
+      padding-right: 0;
+      -webkit-line-clamp: 2;
+
+      &:before {
+        content: '';
+        display: block;
+        @apply w-2;
+        @apply h-2;
+        border: 1px solid var(--ti-anchor-dot-border-color);
+        @apply absolute;
+        border-radius: 50%;
+        left: 0px;
+        top: 6px;
+      }
+
+      &:after {
+        content: '';
+        display: block;
+        width: 1px;
+        background-color: var(--color-border-base);
+        @apply bg-color-bg-2;
+        @apply absolute;
+        border-radius: 50%;
+        left: 3.5px;
+        top: 20px;
+        bottom: -18px;
+      }
+
+      &:hover,
+      &--active {
+        color: var(--ti-anchor-link-active-text-color);
+
+        &:before {
+          border-color: var(--ti-anchor-link-active-text-color);
+          @apply opacity-100;
+        }
+      }
+    }
+
+    .@{anchor-prefix-cls}-link:last-child > .@{anchor-prefix-cls}-link-title:after {
+      @apply hidden;
+    }
+  }
+}
