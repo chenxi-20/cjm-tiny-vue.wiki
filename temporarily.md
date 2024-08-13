@@ -155,10 +155,13 @@ const createTheme = (callbackFn) => {
         const newDataStr =
           dataStr
             .slice(startIndex, endIndex)
+            .replace(/\/\/.*?\n/g, '')
+            .replace(/\/\*[\s\S]*?\*\//g, '')
             .replace(/\'ti-/g, '--ti-')
             .replace(/\'/g, '')
-            .replace(/\,\n/g, ';\n')
-            .replace(/\, \/\//g, '; //')
+            .replace(/\s{2,}/g, ' ')
+            .replace(/\,/g, ';\n')
+            .replace(/\n\n/g, '\n')
             .slice(0, -1) + ';'
 
         let scropedData = scopedTitle.replace('{{}}', fileDir)
