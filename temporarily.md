@@ -152,17 +152,18 @@ const createTheme = (callbackFn) => {
         const dataStr = fs.readFileSync(path, { encoding: 'utf8' })
         const startIndex = dataStr.indexOf('{') + 4
         const endIndex = dataStr.indexOf('}')
-        const newDataStr =
+        const newDataStr = (
           dataStr
             .slice(startIndex, endIndex)
-            .replace(/\/\/.*?\n/g, '')
-            .replace(/\/\*[\s\S]*?\*\//g, '')
             .replace(/\'ti-/g, '--ti-')
             .replace(/\'/g, '')
-            .replace(/\s{2,}/g, ' ')
-            .replace(/\,/g, ';\n')
-            .replace(/\n\n/g, '\n')
+            .replace(/\,\n/g, ';\n')
+            .replace(/\, \/\//g, '; //')
+            .replace(/\n\s{2,}\/\/.*?\n/g, '\n')
+            .replace(/\/\/.*?\n/g, '\n')
+            .replace(/\/\*[\s\S]*?\*\//g, '')
             .slice(0, -1) + ';'
+        ).replace(/\s{1,}\;/g, ';')
 
         let scropedData = scopedTitle.replace('{{}}', fileDir)
 
