@@ -1,16 +1,24 @@
 <template>
-  <tiny-anchor :links="links" @change="handleChange"></tiny-anchor>
+  <div class="wrap">
+    <div class="demo-top mb10">
+      <tiny-switch v-model="isAffix"></tiny-switch>
+      <span class="demo-anchor">{{ isAffix ? '固定模式' : '非固定模式' }}</span>
+    </div>
+    <tiny-anchor :links="links" :is-affix="isAffix"></tiny-anchor>
+  </div>
 </template>
 
 <script>
-import { Anchor, Modal } from '@opentiny/vue'
+import { Anchor, Switch } from '@opentiny/vue'
 
 export default {
   components: {
-    TinyAnchor: Anchor
+    TinyAnchor: Anchor,
+    TinySwitch: Switch
   },
   data() {
     return {
+      isAffix: false,
       links: [
         {
           key: 'demonstrate',
@@ -46,11 +54,20 @@ export default {
         }
       ]
     }
-  },
-  methods: {
-    handleChange(link) {
-      Modal.message({ message: `change${link}`, status: 'info' })
-    }
   }
 }
 </script>
+
+<style scoped>
+.wrap {
+  min-height: 180px;
+}
+.demo-top {
+  display: flex;
+  align-items: center;
+}
+.demo-anchor {
+  margin-left: 8px;
+  font-size: 14px;
+}
+</style>
