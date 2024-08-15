@@ -1,20 +1,13 @@
 <template>
-  <div>
-    <div class="demo-top mb10">
-      <tiny-switch v-model="type" true-value="line" false-value="dot"> </tiny-switch>
-      <span class="demo-anchor">当前类型：{{ type }}</span>
-    </div>
-    <tiny-anchor :links="links" :type="type"></tiny-anchor>
-  </div>
+  <tiny-anchor :links="links" @change="handleChange"></tiny-anchor>
 </template>
 
 <script>
-import { Anchor, Switch } from '@opentiny/vue'
+import { Anchor, Modal } from '@opentiny/vue'
 
 export default {
   components: {
-    TinyAnchor: Anchor,
-    TinySwitch: Switch
+    TinyAnchor: Anchor
   },
   data() {
     return {
@@ -27,7 +20,7 @@ export default {
             {
               key: 'basic-usage',
               link: '#basic-usage',
-              title: '基本用法（测试超出隐藏文字）'
+              title: '基本用法'
             },
             {
               key: 'is-affix',
@@ -51,21 +44,13 @@ export default {
           link: '#API',
           title: 'API'
         }
-      ],
-      type: 'line'
+      ]
+    }
+  },
+  methods: {
+    handleChange(link) {
+      Modal.message({ message: `change${link}`, status: 'info' })
     }
   }
 }
 </script>
-
-<style scoped>
-.demo-top {
-  display: flex;
-  align-items: center;
-}
-.demo-anchor {
-  margin-left: 8px;
-  font-size: 14px;
-}
-</style>
-basic-usage
