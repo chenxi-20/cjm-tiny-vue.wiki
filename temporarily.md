@@ -1,150 +1,18 @@
-/**
-* Copyright (c) 2022 - present TinyVue Authors.
-* Copyright (c) 2022 - present Huawei Cloud Computing Technologies Co., Ltd.
-*
-* Use of this source code is governed by an MIT-style license.
-*
-* THE OPEN SOURCE SOFTWARE IN THIS PRODUCT IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL,
-* BUT WITHOUT ANY WARRANTY, WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR
-* A PARTICULAR PURPOSE. SEE THE APPLICABLE LICENSES FOR MORE DETAILS.
-*
-*/
-
-@import '../custom.less';
-
-@anchor-prefix-cls: ~'@{css-prefix}anchor';
-
-.@{anchor-prefix-cls} {
-  @apply bg-transparent;
-  @apply w-50;
-  @apply relative;
-  @apply text-color-text-primary;
-  @apply text-sm;
-
-  &__affix {
-    @apply fixed;
-    z-index: 1;
-  }
-
-  &__line {
-    .@{anchor-prefix-cls}-link + .@{anchor-prefix-cls}-link {
-      margin-top: 0.5em;
-    }
-
-    .@{anchor-prefix-cls}-link-mask {
-      @apply absolute;
-      @apply max-w-0;
-      border-top-right-radius: 10px;
-      border-bottom-right-radius: 10px;
-      left: 2px;
-      @apply w-full;
-    }
-
-    .@{anchor-prefix-cls}-orbit {
-      @apply absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      @apply w-1;
-      @apply rounded;
-      @apply bg-color-border;
-
-      &-skid {
-        @apply absolute;
-        left: 0;
-        @apply w-1;
-        @apply bg-color-brand;
-        @apply rounded;
-        &--active {
-          @apply bg-color-brand;
-        }
-      }
-    }
-  }
-
-  &-link-title:hover {
-    @apply text-color-brand;
-  }
-
-  &-link {
-    @apply ml-4;
-    @apply cursor-pointer;
-    @apply leading-9;
-
-    &-title {
-      @apply block;
-      @apply max-w-full;
-      padding: var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-right)
-        var(--ti-anchor-link-title-padding-vertical) var(--ti-anchor-link-title-padding-left);
-      @apply overflow-hidden;
-      @apply text-ellipsis;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 1;
-      @apply text-color-text-primary;
-      @apply whitespace-nowrap;
-      &&--active {
-        @apply text-color-brand;
-      }
-    }
-  }
-
-  &__dot {
-    @apply w-50;
-
-    .@{anchor-prefix-cls} {
-      @apply px-4;
-    }
-
-    .@{anchor-prefix-cls}-link {
-      @apply relative;
-      padding-left: 10px;
-      margin-bottom: 16px;
-    }
-
-    .@{anchor-prefix-cls}-link-title {
-      padding-left: 16px;
-      padding-right: 0;
-      -webkit-line-clamp: 2;
-
-      &:before {
-        content: '';
-        display: block;
-        @apply w-2;
-        @apply h-2;
-        border: 1px solid var(--ti-anchor-dot-border-color);
-        @apply absolute;
-        border-radius: 50%;
-        left: 0px;
-        top: 6px;
-      }
-
-      &:after {
-        content: '';
-        display: block;
-        width: 1px;
-        background-color: var(--color-border-base);
-        @apply bg-color-bg-2;
-        @apply absolute;
-        border-radius: 50%;
-        left: 3.5px;
-        top: 20px;
-        bottom: -18px;
-      }
-
-      &:hover,
-      &--active {
-        color: var(--ti-anchor-link-active-text-color);
-
-        &:before {
-          border-color: var(--ti-anchor-link-active-text-color);
-          @apply opacity-100;
-        }
-      }
-    }
-
-    .@{anchor-prefix-cls}-link:last-child > .@{anchor-prefix-cls}-link-title:after {
-      @apply hidden;
-    }
-  }
-}
+<svg width="16.000000" height="16.000000" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<clipPath id="clip68_48087">
+			<rect id="loading黑" width="16.000000" height="16.000000" fill="white" fill-opacity="0"/>
+		</clipPath>
+		<linearGradient x1="20.363213" y1="7.999977" x2="4.336189" y2="0.099973" id="paint_linear_68_48084_0" gradientUnits="userSpaceOnUse">
+			<stop offset="0.000956" stop-color="#FFFFFF" stop-opacity="0.000000"/>
+			<stop offset="0.975278" stop-color="#FFFFFF"/>
+		</linearGradient>
+	</defs>
+	<g clip-path="url(#clip68_48087)">
+		<path id="Stroke-2" d="M8 0.09C8.49 0.09 8.9 0.5 8.9 1C8.9 1.49 8.49 1.9 8 1.9C4.63 1.9 1.9 4.63 1.9 8C1.9 11.36 4.63 14.1 8 14.1C11.36 14.1 14.1 11.36 14.1 8C14.1 7.5 14.5 7.09 15 7.09C15.49 7.09 15.9 7.5 15.9 8C15.9 12.36 12.36 15.9 8 15.9C3.63 15.9 0.09 12.36 0.09 8C0.09 3.63 3.63 0.09 8 0.09Z" fill="url(#paint_linear_68_48084_0)" fill-opacity="1.000000" fill-rule="nonzero"/>
+		<path id="Fill-1" d="M0 16L16 16L16 0L0 0L0 16Z" fill="#191919" fill-opacity="1.000000" fill-rule="evenodd"/>
+	</g>
+</svg>
