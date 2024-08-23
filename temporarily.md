@@ -1,12 +1,17 @@
-<svg width="29.599976" height="29.600098" viewBox="0 0 29.6 29.6001" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="16.000000" height="16.000000" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<desc>
 			Created with Pixso.
 	</desc>
 	<defs>
-		<linearGradient x1="37.961525" y1="14.799991" x2="7.936190" y2="0.000008" id="paint_linear_9_15512_0" gradientUnits="userSpaceOnUse">
-			<stop offset="0.000956" stop-color="#191919" stop-opacity="0.000000"/>
-			<stop offset="1.000000" stop-color="#191919"/>
+		<linearGradient x1="20.362846" y1="7.999977" x2="4.335823" y2="0.099973" id="paint_linear_376_1988_0" gradientUnits="userSpaceOnUse">
+			<stop offset="0.000956" stop-color="#FFFFFF" stop-opacity="0.000000"/>
+			<stop offset="0.975278" stop-color="#FFFFFF"/>
 		</linearGradient>
 	</defs>
-	<path id="路径" d="M14.8 0C15.79 0 16.6 0.8 16.6 1.8C16.6 2.79 15.79 3.6 14.8 3.6C8.61 3.6 3.59 8.61 3.59 14.8C3.59 20.98 8.61 26 14.8 26C20.98 26 26 20.98 26 14.8C26 13.8 26.8 13 27.8 13C28.79 13 29.6 13.8 29.6 14.8C29.6 22.97 22.97 29.6 14.8 29.6C6.62 29.6 0 22.97 0 14.8C0 6.62 6.62 0 14.8 0Z" fill="url(#paint_linear_9_15512_0)" fill-opacity="1.000000" fill-rule="evenodd"/>
+	<mask id="mask376_1988" mask-type="alpha" maskUnits="userSpaceOnUse" x="0.099609" y="0.099976" width="15.799805" height="15.799988">
+		<path id="Stroke-2" d="M8 0.09C8.49 0.09 8.89 0.5 8.89 1C8.89 1.49 8.49 1.89 8 1.89C4.63 1.89 1.89 4.63 1.89 8C1.89 11.36 4.63 14.1 8 14.1C11.36 14.1 14.09 11.36 14.09 8C14.09 7.5 14.5 7.09 15 7.09C15.49 7.09 15.89 7.5 15.89 8C15.89 12.36 12.36 15.9 8 15.9C3.63 15.9 0.09 12.36 0.09 8C0.09 3.63 3.63 0.09 8 0.09Z" fill="url(#paint_linear_376_1988_0)" fill-opacity="1.000000" fill-rule="nonzero"/>
+	</mask>
+	<g mask="url(#mask376_1988)">
+		<path id="Fill-1" d="M0 16L16 16L16 0L0 0L0 16Z" fill="#191919" fill-opacity="1.000000" fill-rule="evenodd"/>
+	</g>
 </svg>
