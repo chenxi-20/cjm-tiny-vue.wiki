@@ -1,21 +1,110 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <defs>
-        <linearGradient x1="128.248383%" y1="50%" x2="26.8114638%" y2="0%" id="linearGradient-1">
-            <stop stop-color="#FFFFFF" stop-opacity="0" offset="0.0956075175%"></stop>
-            <stop stop-color="#FFFFFF" offset="100%"></stop>
-        </linearGradient>
-        <linearGradient x1="128.248383%" y1="50%" x2="26.8114638%" y2="0%" id="linearGradient-2">
-            <stop stop-color="currentColor" stop-opacity="0" offset="0.0956075175%"></stop>
-            <stop stop-color="currentColor" offset="100%"></stop>
-        </linearGradient>
-    </defs>
-    <g class="loading-shadow" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="编组备份-20" transform="translate(-0.600000, -0.600000)">
-            <polygon id="Fill-1" points="0 16 16 16 16 0 0 0"></polygon>
-            <path d="M8,0.6 C8.49705627,0.6 8.9,1.00294373 8.9,1.5 C8.9,1.99705627 8.49705627,2.4 8,2.4 C4.90705627,2.4 2.4,4.90705627 2.4,8 C2.4,11.0929437 4.90705627,13.6 8,13.6 C11.0929437,13.6 13.6,11.0929437 13.6,8 C13.6,7.50294373 14.0029437,7.1 14.5,7.1 C14.9970563,7.1 15.4,7.50294373 15.4,8 C15.4,12.0870563 12.0870563,15.4 8,15.4 C3.91294373,15.4 0.6,12.0870563 0.6,8 C0.6,3.91294373 3.91294373,0.6 8,0.6 Z" id="Stroke-2" fill="url(#linearGradient-2)" fill-rule="nonzero">
-              <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 8 8" to="360 8 8" dur="1s" repeatCount="indefinite"></animateTransform>
-            </path>
-        </g>
-    </g>
-</svg>
+const fs = require('fs')
+const mapVar = require('./base/mapVar')
+const originFilePath = 'vars.less'
+const originRootPath = './'
+
+// const
+
+// 读取目录
+fs.readdir(originRootPath, (err, data) => {
+  if (err) {
+    console.log(err)
+    return
+  }
+  data.forEach((fileDir) => {
+    // 判断是文件还是目录
+    // console.log(fileDir)
+    mkStat(fileDir)
+  })
+})
+
+// 判断是文件还是目录
+const mkStat = (fileDir) => {
+  const statPath = `${originRootPath}/${fileDir}`
+  fs.stat(statPath, (err, data) => {
+    if (err) {
+      console.log(err)
+      return
+    }
+    // 如果是目录
+    // 则判断是否存在某文件
+    if (data.isDirectory()) {
+      isFileExist(fileDir)
+    } else {
+      // console.log(fileDir, '是文件，不是目录，跳过')
+    }
+  })
+}
+
+// 判断某目录下某文件是否存在
+const isFileExist = (fileDir) => {
+  const path = `${originRootPath}/${fileDir}/${originFilePath}`
+  fs.exists(path, (exist) => {
+    if (exist) {
+      // console.log(path, '文件存在，读取信息')
+      readFile(fileDir)
+      return
+    }
+  })
+}
+
+let numFlag = 1
+// var timer = null
+
+// // 读取文件
+const readFile = (fileDir) => {
+  const varsPath = `${originRootPath}/${fileDir}/${originFilePath}`
+  fs.readFile(varsPath, 'utf8', (err, dataStr) => {
+    if (err) {
+      console.log(err)
+    }
+    // if (numFlag < 10) {
+    numFlag += 1
+    // console.log('读取成功', dataStr)
+
+    const newDataStr = dataStr.replace(/var\((\S+)\)/g, (oldVar, baseVar, numLine) => {
+      let defaultValue = mapVar[baseVar]
+      if (!defaultValue) {
+        return oldVar
+      }
+
+      defaultValue = findTrueValue(defaultValue)
+      const newVar = oldVar.replace(baseVar, `${baseVar}, ${defaultValue}`)
+      // console.log(newVar)
+      return newVar
+    })
+    // console.log('新字符', newDataStr)
+    writeFile(varsPath, newDataStr)
+  })
+}
+
+const findTrueValue = (defaultValue) => {
+  if (defaultValue.includes('var(')) {
+    let subVar = defaultValue.replace(/var\((\S+)\)/g, (subOldVar, subBaseVar) => {
+      let subDefaultValue = mapVar[subBaseVar]
+      if (!subDefaultValue) {
+        return subOldVar
+      }
+
+      return findTrueValue(subDefaultValue)
+    })
+
+    if (subVar.includes('calc(')) {
+      subVar = subVar.replace('calc(', '').replace(')', '').replace('px', '')
+      subVar = eval(subVar) + 'px'
+    }
+
+    return subVar
+  }
+  return defaultValue
+}
+
+// 写入文件
+function writeFile(filePath, data) {
+  fs.writeFile(filePath, data, 'utf8', (err) => {
+    if (err) {
+      console.log('写入文件失败')
+    }
+    console.log('写入成功')
+  })
+}
