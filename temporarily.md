@@ -1,5 +1,6 @@
-const fs = require('fs')
-const mapVar = require('./base/mapVar')
+import fs from 'node:fs'
+import mapVar from './base/mapVar.js'
+
 const originFilePath = 'vars.less'
 const originRootPath = './'
 
@@ -43,7 +44,6 @@ const isFileExist = (fileDir) => {
     if (exist) {
       // console.log(path, '文件存在，读取信息')
       readFile(fileDir)
-      return
     }
   })
 }
@@ -54,6 +54,14 @@ let numFlag = 1
 // // 读取文件
 const readFile = (fileDir) => {
   const varsPath = `${originRootPath}/${fileDir}/${originFilePath}`
+  // if (varsPath.includes('anchor')) {
+  //   return
+  // }
+  if (['button', 'form', 'form-item', 'dropdown', 'search'].includes(fileDir)) {
+    console.log(fileDir)
+    return
+  }
+
   fs.readFile(varsPath, 'utf8', (err, dataStr) => {
     if (err) {
       console.log(err)
@@ -62,14 +70,16 @@ const readFile = (fileDir) => {
     numFlag += 1
     // console.log('读取成功', dataStr)
 
-    const newDataStr = dataStr.replace(/var\((\S+)\)/g, (oldVar, baseVar, numLine) => {
+    const newDataStr = dataStr.replace(/var\((\S+\s?\S*)\)/g, (oldVar, baseVar1, numLine) => {
+      const baseVar = baseVar1.split(',')[0]
+      // console.log(oldVar, baseVar)
       let defaultValue = mapVar[baseVar]
       if (!defaultValue) {
         return oldVar
       }
 
       defaultValue = findTrueValue(defaultValue)
-      const newVar = oldVar.replace(baseVar, `${baseVar}, ${defaultValue}`)
+      const newVar = oldVar.replace(baseVar1, `${baseVar}, ${defaultValue}`)
       // console.log(newVar)
       return newVar
     })
