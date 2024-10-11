@@ -1,496 +1,694 @@
-/**
- * Copyright (c) 2022 - present TinyVue Authors.
- * Copyright (c) 2022 - present Huawei Cloud Computing Technologies Co., Ltd.
- *
- * Use of this source code is governed by an MIT-style license.
- *
- * THE OPEN SOURCE SOFTWARE IN THIS PRODUCT IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL,
- * BUT WITHOUT ANY WARRANTY, WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR
- * A PARTICULAR PURPOSE. SEE THE APPLICABLE LICENSES FOR MORE DETAILS.
- *
- */
+export const originMapVar = {
+  /* 1.1品牌色 */
 
-/*基础变量定义*/
-module.exports = {
-  /* 基础色 */
-  '--ti-base-color-white': '#fff', // 纯白
-  '--ti-base-color-transparent': 'transparent', // 透明色
+  /* 品牌主色 */
+  '--tv-base-color-brand': '#191919', // 主色黑/链接颜色
 
-  /* 1.1品牌色*/
-  /* 品牌主色*/
-  '--ti-base-color-brand-6': '#5e7ce0', // 主色蓝
-  /* 主色衍生色*/
-  '--ti-base-color-brand-8': '#344899', // 品牌色-8
-  '--ti-base-color-brand-7': '#526ecc', // 品牌色-7
-  '--ti-base-color-brand-5': '#7693f5', // 品牌色-5
-  '--ti-base-color-brand-4': '#96adfa', // 品牌色-4
-  '--ti-base-color-brand-3': '#beccfa', // 品牌色-3
-  '--ti-base-color-brand-2': '#e9edfa', // 品牌色-2
-  '--ti-base-color-brand-1': '#f2f5fc', // 品牌色-1
+  '--tv-base-color-brand-1': '#f0f7ff',
+  '--tv-base-color-brand-2': '#deecff', // 日期选择悬浮背景色 /提示-背景色
+  '--tv-base-color-brand-3': '#b3d6ff', //  浅背景-悬浮色，开关组件“开”禁用背景色
+  '--tv-base-color-brand-4': '#7eb7fc',
+  '--tv-base-color-brand-5': '#4191fa',
+  '--tv-base-color-brand-6': '#1476ff', // 辅助色， 文字按钮色、文字按钮悬浮色 /单选框选中悬浮/聚焦/激活小圆点填充色和边框色
+  '--tv-base-color-brand-7': '#0f5ed4',
+  '--tv-base-color-brand-8': '#0845a6',
+  '--tv-base-color-brand-9': '#022e7a',
+  '--tv-base-color-brand-10': '#001a4a',
+  '--tv-base-color-brand-11': '#3d6899',
+  '--tv-base-color-brand-12': '#7fa6d4',
+  '--tv-base-color-brand-13': '#b6d4f2',
 
-  /* 1.2 中立色*/
-  /* 公用灰色系，用于文本、图标、线条、背景色*/
-  '--ti-base-color-common-9': '#181818', // 中立色-9
-  '--ti-base-color-common-8': '#282b33', // 中立色-8
-  '--ti-base-color-common-7': '#252b3a', // 中立色-7
-  '--ti-base-color-common-6': '#464c59', // 中立色-6
-  '--ti-base-color-common-5': '#575d6c', // 中立色-5
-  '--ti-base-color-common-4': '#5c6173', // 中立色-4
-  '--ti-base-color-common-3': '#8a8e99', // 中立色-3
-  '--ti-base-color-common-2': '#adb0b8', // 中立色-2
-  '--ti-base-color-common-1': '#dfe1e6', // 中立色-1
+  /* 1.2 中立色 */
 
-  /* 1.3 背景色*/
-  '--ti-base-color-bg-9': '#b12220', // 背景-9
-  '--ti-base-color-bg-8': '#c7000b', // 背景-8
-  '--ti-base-color-bg-7': '#d64a52', // 背景-7
-  '--ti-base-color-bg-6': '#eef0f5', // 背景-6
-  '--ti-base-color-bg-5': '#f5f5f6', // 背景-5
-  '--ti-base-color-bg-4': '#fafafa', // 背景-4
-  '--ti-base-color-bg-3': '#ffffff', // 背景-3
-  '--ti-base-color-bg-2': '#ffffff', // 背景-2
-  '--ti-base-color-bg-1': '#ffffff', // 背景-1
+  /* 公用灰色系，用于文本、图标、线条、背景色 */
+  '--tv-base-color-common-1': '#ffffff', // 顶部导航背景色、 顶部导航下拉背景色/次要按钮-背景色、次要按钮-hover/Focus/active背景色、输入框背景色
+  '--tv-base-color-common-2': '#fafafa', // 新区域组件-悬浮背景色
+  '--tv-base-color-common-3': '#f5f5f5', // 通用背景-页面背景色/ 选块默认色/滑块背景色/分页悬浮色、下拉、列表、悬浮背景、表头背景、下拉菜单、选块选中色
+  '--tv-base-color-common-4': '#f0f0f0', // 白色背景分割线 /禁用背景/小表格中禁用背景/支付列表中禁用背景、顶部导航下拉悬浮背景色
+  '--tv-base-color-common-5': '#e6e6e6', // 灰色标签背景色/轮播箭头悬浮色
+  '--tv-base-color-common-6': '#dbdbdb', // 开关组件“关”禁用背景色/ 禁用描边/ 灰色背景分割线
+  '--tv-base-color-common-7': '#c2c2c2', // 选块悬浮色/页签禁用文字色/边框色（如下拉、输入框）/文字禁用/禁用图标
+  '--tv-base-color-common-8': '#808080', // 弱化信息、说明文字
+  '--tv-base-color-common-9': '#595959', // 次要信息/图标默认/主色悬浮色、链接悬浮色/主要按钮-hover/Focus背景色
+  '--tv-base-color-common-10': '#333333',
+  '--tv-base-color-common-11': '#191919', // 正文主色，重要信息、标题颜色、输入类文本颜色、导航栏文字图标/主要按钮-背景色
+  '--tv-base-color-common-12': '#000000',
 
-  /* 1.4 功能色*/
-  '--ti-base-color-error-4': '#de504e', // 错误-4
-  '--ti-base-color-error-3': '#f66f6a', // 错误-3
-  '--ti-base-color-error-2': '#ffbcba', // 错误-2
-  '--ti-base-color-error-1': '#ffeeed', // 错误-1
+  /* 1.4 功能色 */
+  '--tv-base-color-success-1': '#edf7df',
+  '--tv-base-color-success-2': '#daf2bb',
+  '--tv-base-color-success-3': '#b9e683', // 成功-按钮active、hover 颜色
+  '--tv-base-color-success-4': '#9edb58',
+  '--tv-base-color-success-5': '#7dcc29',
+  '--tv-base-color-success-6': '#5cb300', // 成功-背景色/ 图标色/文本色 /进度条当前进度背景色
+  '--tv-base-color-success-7': '#4b9902',
+  '--tv-base-color-success-8': '#3c8001',
+  '--tv-base-color-success-9': '#2e6600',
+  '--tv-base-color-success-10': '#1f4700',
+  '--tv-base-color-success-11': '#628c38',
+  '--tv-base-color-success-12': '#a2c777',
+  '--tv-base-color-success-13': '#d2e6b8',
+  '--tv-base-color-success-14': '#e6f2d5', // 成功-背景色/边框色 （这个不在规范色阶中）
 
-  '--ti-base-color-success-4': '#3ac295', // 成功-4
-  '--ti-base-color-success-3': '#50d4ab', // 成功-3
-  '--ti-base-color-success-2': '#acf2dc', // 成功-2
-  '--ti-base-color-success-1': '#edfff9', // 成功-1
+  '--tv-base-color-error-1': '#fff1f0', //
+  '--tv-base-color-error-2': '#fce2e0', // 错误-边框色 /背景色 /错误校验背景色,设计稿用了这个#FCE3E1，但不在色阶中
+  '--tv-base-color-error-3': '#faa7a3', // 错误-图标色、校验边框色/、悬浮菜单背景色
+  '--tv-base-color-error-4': '#fa8682', //
+  '--tv-base-color-error-5': '#f76360',
+  '--tv-base-color-error-6': '#f23030', // 错误-文本色/交易金额色 / 紧急告警色
+  '--tv-base-color-error-7': '#bf0a1c',
+  '--tv-base-color-error-8': '#a3171c',
+  '--tv-base-color-error-9': '#78080e',
+  '--tv-base-color-error-10': '#4d0005',
+  '--tv-base-color-error-11': '#a64242',
+  '--tv-base-color-error-12': '#f2c5c2',
+  '--tv-base-color-error-13': '#fce3e1', //  错误-背景色/错误校验背景色 （这个不在规范色阶中）
 
-  '--ti-base-color-warn-5': '#e37d29', // 告警-5
-  '--ti-base-color-warn-4': '#fa9841', // 告警-4
-  '--ti-base-color-warn-3': '#fac20a', // 告警-3
-  '--ti-base-color-warn-2': '#ffd0a6', // 告警-2
-  '--ti-base-color-warn-1': '#fff3e8', // 告警-1
+  '--tv-base-color-warn-1': '#fff4e8',
+  '--tv-base-color-warn-2': '#ffebd1', // 告警-背景色/边框色（浅）
+  '--tv-base-color-warn-3': '#fcd5a4',
+  '--tv-base-color-warn-4': '#fcbc72',
+  '--tv-base-color-warn-5': '#ff9a2e',
+  '--tv-base-color-warn-6': '#ff8800', // 告警-图标色/深色背景 /重要告警色
+  '--tv-base-color-warn-7': '#d96900', // 优惠折扣功能色 ti-color-discount
+  '--tv-base-color-warn-8': '#a64d00',
+  '--tv-base-color-warn-9': '#733400',
+  '--tv-base-color-warn-10': '#4d2201',
+  '--tv-base-color-warn-11': '#9e6d3f',
+  '--tv-base-color-warn-12': '#d6a981',
+  '--tv-base-color-warn-13': '#f2d8c2',
+  '--tv-base-color-warn-secondary-1': '#ffb700', // 次要告警色 黄色系
 
-  '--ti-base-color-prompt-4': 'var(--ti-base-color-brand-7)', // 提示-4
-  '--ti-base-color-prompt-3': 'var(--ti-base-color-brand-6)', // 提示-3
-  '--ti-base-color-prompt-2': 'var(--ti-base-color-brand-3)', // 提示-2
-  '--ti-base-color-prompt-1': '#ebf6ff', // 提示-1
+  '--tv-base-color-info-1': '#f0f7ff',
+  '--tv-base-color-info-2': '#deecff', // 提示-背景色 / 边框色
+  '--tv-base-color-info-3': '#b3d6ff', // 开关组件“开”禁用背景色
+  '--tv-base-color-info-4': '#7eb7fc',
+  '--tv-base-color-info-5': '#4191fa',
+  '--tv-base-color-info-6': '#1476ff', //  提示-图标色 / 文本色
+  '--tv-base-color-info-7': '#0f5ed4',
+  '--tv-base-color-info-8': '#0845a6',
+  '--tv-base-color-info-9': '#022e7a',
+  '--tv-base-color-info-10': '#001a4a',
+  '--tv-base-color-info-11': '#3d6899',
+  '--tv-base-color-info-12': '#7fa6d4',
+  '--tv-base-color-info-13': '#b6d4f2',
 
-  '--ti-base-color-prompt-icon-from': '#7769e8', // 渐变图标-提示-起始色*/
-  '--ti-base-color-prompt-icon-to': '#58bbff', // 渐变图标-提示-终止色*/
-  /* 状态图标色*/
-  '--ti-base-color-icon-info': '#6cbfff', // 状态图标-常规
+  /** 2. 公共色 **/
 
-  /* 1.5 图表色*/
-  '--ti-base-color-data-3': '#a6dd82', // 图表数据色-3
-  '--ti-base-color-data-4': '#f3689a', // 图表数据色-4
-  '--ti-base-color-data-5': '#a97af8', // 图表数据色-5
+  /** 2.2 提示类型组件  ----Alert组件、Modal（message）组件、Tag 标签组件、Notify 通知、错误校验等场景 **/
+  '--tv-color-success-text': 'var(--tv-base-color-success-6)', // #5cb300 成功-文本色
+  '--tv-color-success-text-primary': 'var(--tv-base-color-common-11)', // #191919 白色背景一级文本色
+  '--tv-color-success-text-white': 'var(--tv-base-color-common-1)', // #fff 深彩色背景时为白色文本色
+  '--tv-color-success-bg': 'var(--tv-base-color-success-6)', // #5cb300 成功-背景色(深)
+  '--tv-color-success-bg-light': 'var(--tv-base-color-success-14)', // #e6f2d5 成功-背景色(浅)
+  '--tv-color-success-bg-white': 'var(--tv-base-color-common-1)', // #fff 白色背景色 （tag 是白色还是透明？）
+  '--tv-color-success-border': 'var(--tv-base-color-success-6)', // #5cb300 成功-边框色(深)
+  '--tv-color-success-border-light': 'var(--tv-base-color-success-14)', // #e6f2d5 成功-边框色（浅）
+  '--tv-color-success-icon': 'var(--tv-base-color-success-6)', // #5cb300 成功-图标色
 
-  /* 2.公共色：此处颜色为组件场景色，根据使用场景分为以下几大类，具体组件引用以下颜色，如在使用过程中有问题，请自行按类别添加*/
+  '--tv-color-error-text': 'var(--tv-base-color-error-6)', // #f23030  #f23030  错误-文本色/交易金额色
+  '--tv-color-error-text-primary': 'var(--tv-base-color-common-11)', // #191919 白色背景一级文本色
+  '--tv-color-error-text-white': 'var(--tv-base-color-common-1)', // #fff 深彩色背景时为白色文本色
+  '--tv-color-error-bg': 'var(--tv-base-color-error-6)', // #f23030  #f23030  错误-背景色(深)
+  '--tv-color-error-bg-light': 'var(--tv-base-color-error-13)', // #fce3e1  错误-背景色(浅)/错误校验背景色
+  '--tv-color-error-bg-white': 'var(--tv-base-color-common-1)', // #fff 白色背景色 （tag 是白色还是透明？）
+  '--tv-color-error-border': 'var(--tv-base-color-error-6)', // #f23030  #f23030  错误-边框色(深)
+  '--tv-color-error-border-light': 'var(--tv-base-color-error-13)', // #fce3e1  错误-边框色（浅）
+  '--tv-color-error-icon': 'var(--tv-base-color-error-6)', // #f23030  #f23030   错误-图标色
 
-  /**
-   * 2.1 基础色
-   **/
-  '--ti-common-color-transparent': 'var(--ti-base-color-transparent)',
-  '--ti-common-color-light': '#fff',
-  '--ti-common-color-dark': '#000',
+  '--tv-color-warn-text': 'var(--tv-base-color-warn-6)', // #ff8800  告警-文本色
+  '--tv-color-warn-text-primary': 'var(--tv-base-color-common-11)', // #191919 白色背景一级文本色
+  '--tv-color-warn-text-white': 'var(--tv-base-color-common-1)', // #fff 深彩色背景时为白色文本色
+  '--tv-color-warn-bg': 'var(--tv-base-color-warn-6)', // #ff8800  告警-背景色(深)
+  '--tv-color-warn-bg-light': 'var(--tv-base-color-warn-2)', // #ffebd1 告警-背景色(浅)
+  '--tv-color-warn-bg-white': 'var(--tv-base-color-common-1)', // #fff 白色背景色 （tag 是白色还是透明？）
+  '--tv-color-warn-border': 'var(--tv-base-color-warn-6)', // #ff8800  告警-边框色(深)
+  '--tv-color-warn-border-light': 'var(--tv-base-color-warn-2)', // #ffebd1 告警-边框色（浅）
+  '--tv-color-warn-icon': 'var(--tv-base-color-warn-6)', // #ff8800   告警-图标色
 
-  /**
-   * 2.2 提示类型颜色
-   * 用于 alert组件、Modal（message）组件、Tag 标签组件、Notify 通知组件涉及功能提示的背景、文字、图标等的颜色使用
-   **/
-  '--ti-common-color-success': 'var(--ti-base-color-success-3)', // 成功-图标色/状态图标-成功
-  '--ti-common-color-text-success': 'var(--ti-base-color-success-4)', // 成功-文字色
-  '--ti-common-color-success-bg': 'var(--ti-base-color-success-1)', // 成功-背景色
-  '--ti-common-color-success-border': 'var(--ti-base-color-success-2)', // 成功-边框色
+  '--tv-color-info-text': 'var(--tv-base-color-info-6)', // #1476ff 告警-文本色
+  '--tv-color-info-text-primary': 'var(--tv-base-color-common-11)', // #191919 白色背景一级文本色
+  '--tv-color-info-text-white': 'var(--tv-base-color-common-1)', // #fff 深彩色背景时为白色文本色
+  '--tv-color-info-bg': 'var(--tv-base-color-info-6)', // #1476ff 告警-背景色(深)
+  '--tv-color-info-bg-light': 'var(--tv-base-color-info-2)', // #deecff 告警-背景色(浅)
+  '--tv-color-info-bg-white': 'var(--tv-base-color-common-1)', // #fff 白色背景色 （tag 是白色还是透明？）
+  '--tv-color-info-border': 'var(--tv-base-color-info-6)', // #1476ff 告警-边框色(深)
+  '--tv-color-info-border-light': 'var(--tv-base-color-info-2)', // #deecff 告警-边框色（浅）
+  '--tv-color-info-icon': 'var(--tv-base-color-info-6)', // #1476ff  告警-图标色
 
-  '--ti-common-color-error': 'var(--ti-base-color-error-3)', // 错误-图标色/状态图标-危险、错误、失败/深色Tip中的价格文本
-  '--ti-common-color-error-text': 'var(--ti-base-color-error-4)', // 错误-文字色
-  '--ti-common-color-error-bg': 'var(--ti-base-color-error-1)', // 错误-背景色/校验背景色
-  '--ti-common-color-error-border': 'var(--ti-base-color-error-3)', // 错误-校验边框色
-  '--ti-common-color-error-border-secondary': 'var(--ti-base-color-error-2)', // 错误-alert边框色
+  /** 2.3 交互类型颜色---- Button组件、Badge 标记、Link 文字链接 **/
 
-  '--ti-common-color-info': 'var(--ti-base-color-common-7)', // 信息-图标色/状态图标-信息
-  '--ti-common-color-info-text': 'var(--ti-base-color-common-7)', // 信息-文字色
-  '--ti-common-color-info-bg': 'rgba(51, 51, 51, 0.06)', // 信息-背景色
-  '--ti-common-color-info-border': '#d3d4d6', // 信息-边框色
+  /* 主要-primary */
+  '--tv-color-act-primary-text': 'var(--tv-base-color-brand)', // #191919 主要文本色-1（品牌色）： 朴素/幽灵/纯文本/链接
+  '--tv-color-act-primary-text-hover': 'var(--tv-base-color-brand)', // #191919 主要hover文本色-1
+  '--tv-color-act-primary-text-active': 'var(--tv-base-color-brand)', // #191919 主要active文本色-1
 
-  '--ti-common-color-warn': 'var(--ti-base-color-warn-4)', // 告警-图标色/状态图标-警告
-  '--ti-common-color-warn-text': 'var(--ti-base-color-warn-5)', // 告警-文字色
-  '--ti-common-color-warn-bg': 'var(--ti-base-color-warn-1)', // 告警-背景色
-  '--ti-common-color-warn-border': 'var(--ti-base-color-warn-2)', // 告警-边框色
-  '--ti-common-color-warn-secondary': 'var(--ti-base-color-warn-3)', // 次要告警-图标色/状态图标-异常
+  '--tv-color-act-primary-text-white': 'var(--tv-base-color-common-1)', // #fff 主要文本色-2（白色）
+  '--tv-color-act-primary-text-white-hover': 'var(--tv-base-color-common-1)', // #fff 主要hover文本色-2（白色）
+  '--tv-color-act-primary-text-white-active': 'var(--tv-base-color-common-1)', // #fff 主要active文本色-2（白色）
 
-  '--ti-common-color-prompt': 'var(--ti-base-color-prompt-3)', // 提示-图标色
-  '--ti-common-color-prompt-text': 'var(--ti-base-color-prompt-4)', // 提示-图标色
-  '--ti-common-color-prompt-bg': 'var(--ti-base-color-prompt-1)', // 提示-背景色
-  '--ti-common-color-prompt-border': 'var(--ti-base-color-prompt-2)', // 提示-边框色
-  '--ti-common-color-prompt-icon-from': 'var(--ti-base-color-prompt-icon-from)', // 渐变图标-提示-起始色
-  '--ti-common-color-prompt-icon-to': 'var(--ti-base-color-prompt-icon-to)', // 渐变图标-提示-终止色
+  '--tv-color-act-primary-bg': 'var(--tv-base-color-brand)', // #191919 主要背景色-1（品牌色）": "默认
+  '--tv-color-act-primary-bg-hover': 'var(--tv-base-color-common-9)', // #595959  主要hover背景色-1
+  '--tv-color-act-primary-bg-active': 'var(--tv-base-color-common-9)', // #595959  主要active背景色-1
 
-  /**
-   * 2.3 交互类型颜色
-   * 用于涉及 primary / success / warning / danger / info 类型区分，拥有状态或交互的组件（没有边框）
-   * 例如：Button组件、Badge 标记、Link 文字链接，需要标识一些交互的状态颜色：hover、active、disabled
-   **/
-  '--ti-common-color-primary-normal': 'var(--ti-base-color-brand-6)', // NewCssVar
-  '--ti-common-color-primary-hover': 'var(--ti-base-color-brand-5)', // NewCssVar
-  '--ti-common-color-primary-active': 'var(--ti-base-color-brand-5)', // NewCssVar
-  '--ti-common-color-primary-disabled': '#a0cfff', // NewCssVar
-  '--ti-common-color-primary-disabled-bgcolor': 'var(--ti-common-color-bg-disabled)', // NewCssVar
-  '--ti-common-color-primary-disabled-border': 'var(--ti-common-color-line-disabled)', // NewCssVar
-  '--ti-common-color-primary-disabled-text': 'var(--ti-common-color-text-disabled)', // NewCssVar
-  '--ti-common-color-primary-plain-disabled-bg-color': 'rgba(191, 191, 191, 0.1)', // NewCssVar
+  '--tv-color-act-primary-bg-white': 'var(--tv-base-color-common-1)', // #fff 主要背景色-2（白）：朴素
+  '--tv-color-act-primary-bg-white-hover': 'var(--tv-base-color-common-1)', // #fff 主要hover背景色-2（白色）： 朴素
+  '--tv-color-act-primary-bg-white-active': 'var(--tv-base-color-common-1)', // 主要active背景色-2（白色）： 朴素
 
-  '--ti-common-color-success-normal': 'var(--ti-common-color-success)', // NewCssVar
-  '--ti-common-color-success-hover': 'var(--ti-common-color-success-border)', // NewCssVar
-  '--ti-common-color-success-active': 'var(--ti-common-color-success-border)', // NewCssVar
-  '--ti-common-color-success-disabled': '#a6c3b9', // NewCssVar
-  '--ti-common-color-success-disabled-bgcolor': 'var(--ti-common-color-bg-disabled)', // NewCssVar
-  '--ti-common-color-success-disabled-border': 'var(--ti-common-color-line-disabled)', // NewCssVar
-  '--ti-common-color-success-disabled-text': 'var(--ti-common-color-text-disabled)', // NewCssVar
-  '--ti-common-color-success-plain-disabled-bg-color': 'rgba(166, 195, 185, 0.1)', // NewCssVar
+  '--tv-color-act-primary-border': 'var(--tv-base-color-brand)', // #191919 主要边框色-1 默认
+  '--tv-color-act-primary-border-hover': 'var(--tv-base-color-common-9)', // #595959  主要hover边框色-1
+  '--tv-color-act-primary-border-active': 'var(--tv-base-color-common-9)', // #595959  主要active边框色-1
 
-  '--ti-common-color-warning-normal': 'var(--ti-common-color-warn)', // NewCssVar
-  '--ti-common-color-warning-hover': 'var(--ti-common-color-warn-secondary)', // NewCssVar
-  '--ti-common-color-warning-active': 'var(--ti-common-color-warn-secondary)', // NewCssVar
-  '--ti-common-color-warning-disabled': '#d3c6a2', // NewCssVar
-  '--ti-common-color-warning-disabled-bgcolor': 'var(--ti-common-color-bg-disabled)', // NewCssVar
-  '--ti-common-color-warning-disabled-border': 'var(--ti-common-color-line-disabled)', // NewCssVar
-  '--ti-common-color-warning-disabled-text': 'var(--ti-common-color-text-disabled)', // NewCssVar
-  '--ti-common-color-warning-plain-disabled-bg-color': 'rgba(211, 198, 162, 0.1)', // NewCssVar
+  '--tv-color-act-primary-border-light': 'var(--tv-base-color-common-9)', // #595959  幽灵/朴素 边框色-2
+  '--tv-color-act-primary-border-light-hover': 'var(--tv-base-color-common-1)', // #fff 朴素hover边框色-2.1
+  '--tv-color-act-primary-border-light-active': 'var(--tv-base-color-common-1)', // #fff 朴素active边框色-2.1
+  '--tv-color-act-primary-border-light-hover-1': 'var(--tv-base-color-common-7)', // #c2c2c2  幽灵hover边框色-2.2
+  '--tv-color-act-primary-border-light-active-1': 'var(--tv-base-color-common-7)', // #c2c2c2  幽灵active边框色-2.2
 
-  '--ti-common-color-danger-normal': 'var(--ti-common-bg-primary)', // NewCssVar
-  '--ti-common-color-danger-hover': 'var(--ti-common-bg-primary-hover)', // NewCssVar
-  '--ti-common-color-danger-active': 'var(--ti-common-bg-primary-active)', // NewCssVar
-  '--ti-common-color-danger-disabled': '#d8bab5', // NewCssVar
-  '--ti-common-color-danger-disabled-bgcolor': 'var(--ti-common-color-bg-disabled)', // NewCssVar
-  '--ti-common-color-danger-disabled-border': 'var(--ti-common-color-line-disabled)', // NewCssVar
-  '--ti-common-color-danger-disabled-text': 'var(--ti-common-color-text-disabled)', // NewCssVar
-  '--ti-common-color-danger-plain-disabled-bg-color': 'rgba(216, 186, 181, 0.1)', // NewCssVar
+  /* 成功-success */
+  '--tv-color-act-success-text': 'var(--tv-base-color-success-6)', // #5cb300 成功文本色-1（成功主色）： 朴素/幽灵/纯文本/链接
+  '--tv-color-act-success-text-hover': 'var(--tv-base-color-success-6)', // #5cb300 成功hover文本色-1
+  '--tv-color-act-success-text-active': 'var(--tv-base-color-success-6)', // #5cb300 成功active文本色-1
 
-  '--ti-common-color-info-normal': 'var(--ti-base-color-common-7)', // NewCssVar
-  '--ti-common-color-info-hover': 'var(--ti-base-color-common-4)', // NewCssVar
-  '--ti-common-color-info-active': 'var(--ti-base-color-common-4)', // NewCssVar
-  '--ti-common-color-info-disabled': '#bfbfbf', // NewCssVar
-  '--ti-common-color-info-disabled-bgcolor': 'var(--ti-common-color-bg-disabled)', // NewCssVar
-  '--ti-common-color-info-disabled-border': 'var(--ti-common-color-line-disabled)', // NewCssVar
-  '--ti-common-color-info-disabled-text': 'var(--ti-common-color-text-disabled)', // NewCssVar
-  '--ti-common-color-info-plain-disabled-bg-color': 'rgba(191, 191, 191, 0.1)', // NewCssVar
+  '--tv-color-act-success-text-white': 'var(--tv-base-color-common-1)', // #fff 成功文本色-2（白色）：默认
+  '--tv-color-act-success-text-white-hover': 'var(--tv-base-color-common-1)', // #fff 成功hover文本色-2（白色）
+  '--tv-color-act-success-text-white-active': 'var(--tv-base-color-common-1)', // #fff 成功active文本色-2（白色）
 
-  /**
-   * 2.4 文本色
-   **/
-  '--ti-common-color-text-primary': 'var(--ti-base-color-common-7)', // 一级文本色-重要信息/标题颜色/输入类文本颜色
-  '--ti-common-color-text-secondary': 'var(--ti-base-color-common-5)', // 二级文本色-次要信息
-  '--ti-common-color-text-weaken': 'var(--ti-base-color-common-3)', // 三级文本色-弱化信息/说明文字
-  '--ti-common-color-text-disabled': 'var(--ti-base-color-common-2)', // 文本禁用信息
-  '--ti-common-color-text-darkbg': 'var(--ti-base-color-common-2)', // 深色背景下文本信息
-  '--ti-common-color-text-darkbg-disabled': 'var(--ti-base-color-common-5)', // 深色背景下文本信息禁用色
-  '--ti-common-color-text-link': 'var(--ti-base-color-brand-7)', // 链接色
-  '--ti-common-color-text-link-hover': 'var(--ti-base-color-brand-8)', // 链接悬浮色
-  '--ti-common-color-text-link-darkbg': 'var(--ti-base-color-brand-4)', // 深色背景链接色
-  '--ti-common-color-text-link-darkbg-hover': 'var(--ti-base-color-brand-3)', // 深色背景链接悬浮色
-  '--ti-common-color-text-highlight': 'var(--ti-base-color-brand-7)', // 文本高亮色
-  '--ti-common-color-text-white': 'var(--ti-base-color-white)', // 深色背景或图标上文字色
-  '--ti-common-color-text-gray': 'var(--ti-base-color-white)', // 深色背景下的文本色，用于tip
-  '--ti-common-color-text-gray-disabled': 'var(--ti-base-color-common-4)', // 深色背景下的灰色文本禁用色，用于tab页签中
-  '--ti-common-color-text-important': 'var(--ti-base-color-error-4)', // 文本_金额
-  '--ti-common-color-placeholder': 'var(--ti-base-color-common-2)', // NewCssVar
-  '--ti-common-color-selected-text-color': 'var(--ti-common-color-light)', // NewCssVar 组件或者组件下拉选中时文字的颜色
+  '--tv-color-act-success-bg': 'var(--tv-base-color-success-6)', // #5cb300 成功背景色-1（品牌色）：默认
+  '--tv-color-act-success-bg-hover': 'var(--tv-base-color-success-5)', // #7dcc29  成功hover背景色-1
+  '--tv-color-act-success-bg-active': 'var(--tv-base-color-success-5)', // #7dcc29  成功active背景色-1
 
-  /**
-   * 2.5 图标色
-   **/
+  '--tv-color-act-success-bg-light': 'var(--tv-base-color-success-1)', //  #edf7df 成功背景色-1（品牌色）：朴素
+  '--tv-color-act-success-bg-light-hover': 'var(--tv-base-color-success-1)', //  #edf7df 成功hover背景色-1
+  '--tv-color-act-success-bg-light-active': 'var(--tv-base-color-success-1)', //  #edf7df 成功active背景色-1
 
-  // 浅底背景图标色
-  '--ti-common-color-icon-normal': 'var(--ti-base-color-common-5)',
-  '--ti-common-color-icon-hover': 'var(--ti-base-color-brand-6)',
-  '--ti-common-color-icon-active': 'var(--ti-base-color-brand-6)',
-  '--ti-common-color-icon-disabled': 'var(--ti-base-color-common-2)', // 图标禁用色/状态图标-禁用、停止
-  '--ti-common-color-icon-white': 'var(--ti-base-color-white)',
+  '--tv-color-act-success-border': 'var(--tv-base-color-success-6)', // #5cb300 成功边框色-1：默认 / 幽灵
+  '--tv-color-act-success-border-hover': 'var(--tv-base-color-success-5)', // #7dcc29  成功hover边框色-1.1
+  '--tv-color-act-success-border-active': 'var(--tv-base-color-success-5)', // #7dcc29  成功active边框色-1.1
+  '--tv-color-act-success-border-hover-1': 'var(--tv-base-color-success-2)', // #daf2bb  成功hover边框色-1.2
+  '--tv-color-act-success-border-active-1': 'var(--tv-base-color-success-2)', // #daf2bb  成功active边框色-1.2
 
-  // 灰色背景下图标色
-  '--ti-common-color-icon-graybg-normal': 'var(--ti-base-color-common-2)',
-  '--ti-common-color-icon-graybg-hover': 'var(--ti-base-color-brand-6)',
-  '--ti-common-color-icon-graybg-active': 'var(--ti-base-color-brand-6)',
-  '--ti-common-color-icon-graybg-disabled': 'var(--ti-base-color-common-1)',
+  '--tv-color-act-success-border-light': 'var(--tv-base-color-success-2)', // #daf2bb  成功边框色-2:朴素
+  '--tv-color-act-success-border-light-hover': 'var(--tv-base-color-success-1)', //  #edf7df 成功hover边框色
+  '--tv-color-act-success-border-light-active': 'var(--tv-base-color-success-1)', //  #edf7df 成功active边框色
 
-  // 深底背景图标色
-  '--ti-common-color-icon-darkbg-normal': 'var(--ti-base-color-common-2)',
-  '--ti-common-color-icon-darkbg-hover': 'var(--ti-base-color-brand-5)',
-  '--ti-common-color-icon-darkbg-active': 'var(--ti-base-color-brand-5)',
-  '--ti-common-color-icon-darkbg-disabled': 'var(--ti-base-color-common-5)',
+  /* 告警-warning */
+  '--tv-color-act-warning-text': 'var(--tv-base-color-warn-6)', // #ff8800  告警文本色-1（告警主色）：朴素/幽灵/纯文本/链接
+  '--tv-color-act-warning-text-hover': 'var(--tv-base-color-warn-6)', // #ff8800  告警hover文本色-1
+  '--tv-color-act-warning-text-active': 'var(--tv-base-color-warn-6)', // #ff8800  告警active文本色-1
 
-  // 状态图标背景色
-  '--ti-common-color-icon-info': 'var(--ti-base-color-icon-info)', // 状态图标-常规、信息提示
+  '--tv-color-act-warning-text-white': 'var(--tv-base-color-common-1)', // #fff 告警文本色-2（白色）：默认
+  '--tv-color-act-warning-text-white-hover': 'var(--tv-base-color-common-1)', // #fff 告警hover文本色-2（白色）
+  '--tv-color-act-warning-text-white-active': 'var(--tv-base-color-common-1)', // #fff 告警active文本色-2（白色）
 
-  /**
-   * 2.6 背景色
-   **/
+  '--tv-color-act-warning-bg': 'var(--tv-base-color-warn-6)', // #ff8800  告警背景色-1（告警主色）：默认
+  '--tv-color-act-warning-bg-hover': 'var(--tv-base-color-warn-5)', // #ff9a2e 告警hover背景色-1
+  '--tv-color-act-warning-bg-active': 'var(--tv-base-color-warn-5)', // #ff9a2e 告警active背景色-1
 
-  /* 基础背景色 各状态色*/
-  '--ti-common-color-bg-normal': 'var(--ti-base-color-bg-6)', // 通用背景-页面背景色/下拉搜索框背景色/标签背景色
-  '--ti-common-color-bg-emphasize': 'var(--ti-base-color-brand-6)', // 背景高亮色
-  '--ti-common-color-bg-disabled': 'var(--ti-base-color-bg-5)', // 禁用背景色
-  '--ti-common-color-bg-hover': 'var(--ti-base-color-brand-8)', // 主色背景悬浮色
-  '--ti-common-color-bg-gray': 'var(--ti-base-color-bg-4)', // 新区域组件-悬浮背景色
-  '--ti-common-color-bg-secondary': 'var(--ti-base-color-common-2)', // 开关组件-关闭状态-背景色
+  '--tv-color-act-warning-bg-light': 'var(--tv-base-color-warn-1)', // #fff4e8 告警背景色-1（告警主色衍生色）：朴素
+  '--tv-color-act-warning-bg-light-hover': 'var(--tv-base-color-warn-1)', // #fff4e8 告警hover背景色-1
+  '--tv-color-act-warning-bg-light-active': 'var(--tv-base-color-warn-1)', // #fff4e8 告警active背景色-1
 
-  /* 重要背景色，主要用于重要按钮场景。仅用于NG的button组件*/
-  '--ti-common-bg-primary': 'var(--ti-base-color-bg-8)', // 重要按钮背景色
-  '--ti-common-bg-primary-hover': 'var(--ti-base-color-bg-7)', // 重要按钮背景悬浮、focus色
-  '--ti-common-bg-primary-active': 'var(--ti-base-color-bg-9)', // 重要按钮背景色按下色
+  '--tv-color-act-warning-border': 'var(--tv-base-color-warn-6)', // #ff8800  告警边框色-1：默认 / 幽灵
+  '--tv-color-act-warning-border-hover': 'var(--tv-base-color-warn-5)', // #ff9a2e 告警hover边框色-1.1
+  '--tv-color-act-warning-border-active': 'var(--tv-base-color-warn-5)', // #ff9a2e 告警active边框色-1.1
+  '--tv-color-act-warning-border-hover-1': 'var(--tv-base-color-warn-2)', // #ffebd1 告警幽灵hover边框色-1.2
+  '--tv-color-act-warning-border-active-1': 'var(--tv-base-color-warn-2)', // #ffebd1 告警幽灵active边框色-1.2
 
-  /* 次要背景色，主要用于次要按钮场景*/
-  '--ti-common-bg-minor': 'var(--ti-base-color-bg-2)', // 次要按钮背景色
-  '--ti-common-bg-minor-hover': 'var(--ti-base-color-bg-1)', // 次要按钮背景悬浮、focus色
-  '--ti-common-bg-minor-active': 'var(--ti-base-color-bg-3)', // 次要按钮背景色按下色
+  '--tv-color-act-warning-border-light': 'var(--tv-base-color-warn-2)', // #ffebd1 告警边框色-2：朴素
+  '--tv-color-act-warning-border-light-hover': 'var(--tv-base-color-warn-1)', // #fff4e8 告警hover边框色
+  '--tv-color-act-warning-border-light-active': 'var(--tv-base-color-warn-1)', // #fff4e8 告警active边框色
 
-  /* 白底背景状态色*/
-  '--ti-common-color-bg-white-normal': 'var(--ti-base-color-white)', // 白色背景，用于输入框背景
-  '--ti-common-color-bg-white-emphasize': 'var(--ti-base-color-brand-1)', // 白色hover或强调色，如表头背景、表格悬浮、下拉选项悬浮背景
+  /* 危险-danger */
+  '--tv-color-act-danger-text': 'var(--tv-base-color-error-6)', // #f23030  危险文本色-1（成功主色）：朴素/幽灵/纯文本/链接
+  '--tv-color-act-danger-text-hover': 'var(--tv-base-color-error-6)', // #f23030  #f23030  危险hover文本色-1
+  '--tv-color-act-danger-text-active': 'var(--tv-base-color-error-6)', // #f23030  #f23030  危险active文本色-1
 
-  /* 浅底背景状态色*/
-  '--ti-common-color-bg-light-normal': 'var(--ti-base-color-brand-2)', // 滑块slider-背景色/多选快buttongroup-默认背景色/树组件选中背景色
-  '--ti-common-color-bg-light-emphasize': 'var(--ti-base-color-brand-3)', // 浅背景hover或强调色，开关组件“开”禁用背景色
+  '--tv-color-act-danger-text-white': 'var(--tv-base-color-common-1)', // #fff 危险文本色-2（白色）：默认
+  '--tv-color-act-danger-text-white-hover': 'var(--tv-base-color-common-1)', // #fff 危险hover文本色-2（白色）
+  '--tv-color-act-danger-text-white-active': 'var(--tv-base-color-common-1)', // #fff 危险active文本色-2（白色）
 
-  /* 深色底背景状态色*/
-  '--ti-common-color-bg-dark-normal': 'var(--ti-base-color-common-6)', // 一级tab页签背景色
-  '--ti-common-color-bg-dark-emphasize': 'var(--ti-base-color-common-4)', // 一级tab页签背景-悬浮色
-  '--ti-common-color-bg-dark-active': 'var(--ti-common-color-bg-normal)', // 一级tab页签背景-激活/focus状态背景色
-  '--ti-common-color-bg-dark-deep': 'var(--ti-base-color-common-6)', // tip、alert提示背景色
-  '--ti-common-color-bg-dark-disabled': 'var(--ti-base-color-common-1)', // 深色背景禁用色，开关组件“关”禁用背景色
+  '--tv-color-act-danger-bg': 'var(--tv-base-color-error-6)', // #f23030  #f23030  危险背景色-1（成功主色）：默认
+  '--tv-color-act-danger-bg-hover': 'var(--tv-base-color-error-5)', // #f76360  危险hover背景色-1
+  '--tv-color-act-danger-bg-active': 'var(--tv-base-color-error-5)', // #f76360  危险active背景色-1
 
-  /* 顶部导航背景色,用于navMenu*/
-  '--ti-common-color-bg-navigation': 'var(--ti-base-color-common-8)', // 顶部导航背景色/顶部导航下拉悬浮背景色
-  '--ti-common-color-bg-dark-select': 'var(--ti-base-color-common-9)', // 顶部导航下拉背景色
+  '--tv-color-act-danger-bg-light': 'var(--tv-base-color-error-1)', // #fff1f0  危险背景色-2（成功主色衍生色）：朴素
+  '--tv-color-act-danger-bg-light-hover': 'var(--tv-base-color-error-1)', // #fff1f0  危险hover背景色-1
+  '--tv-color-act-danger-bg-light-active': 'var(--tv-base-color-error-1)', // #fff1f0  危险active背景色-1
 
-  /**
-   * 这里类选择组件都使用这里的状态颜色：Select、Autocomplete、Cascader、DatePicker、DropTimes、Search、TimePicker、Roles
-   * TimeSelect、Amount、Area、Company、Country、Currency、Dept、DropRoles、Hrapprover、User、Calendar
-   **/
-  '--ti-common-color-selected-background': 'var(--ti-base-color-brand-6)', // NewCssVar 组件或者组件下拉选中时的背景色
-  '--ti-common-color-hover-background': 'var(--ti-base-color-brand-1)', // NewCssVar 组件或者组件下拉选项hover时的背景色
+  '--tv-color-act-danger-border': 'var(--tv-base-color-error-6)', // #f23030  #f23030  危险边框色-1：默认 / 幽灵
+  '--tv-color-act-danger-border-hover': 'var(--tv-base-color-error-5)', // #f76360  危险hover边框色-1.1
+  '--tv-color-act-danger-border-active': 'var(--tv-base-color-error-5)', // #f76360  危险active边框色-1.1
+  '--tv-color-act-danger-border-hover-1': 'var(--tv-base-color-error-2)', // #fce2e0  危险hover边框色-1.2
+  '--tv-color-act-danger-border-active-1': 'var(--tv-base-color-error-2)', // #fce2e0  危险active边框色-1.2
 
-  /**
-   * 2.7 图表色
-   **/
-  '--ti-common-color-data-1': 'var(--ti-base-color-success-3)', // 图表数据色-1
-  '--ti-common-color-data-2': 'var(--ti-base-color-icon-info)', // 图表数据色-2
-  '--ti-common-color-data-3': 'var(--ti-base-color-data-3)', // 图表数据色-3
-  '--ti-common-color-data-4': 'var(--ti-base-color-data-4)', // 图表数据色-4
-  '--ti-common-color-data-5': 'var(--ti-base-color-data-5)', // 图表数据色-5
-  '--ti-common-color-data-6': 'var(--ti-base-color-warn-3)', // 图表数据色-6
-  '--ti-common-color-data-7': 'var(--ti-base-color-warn-4)', // 图表数据色-7
-  '--ti-common-color-data-8': 'var(--ti-base-color-error-3)', // 图表数据色-8
+  '--tv-color-act-danger-border-light': 'var(--tv-base-color-error-2)', // #fce2e0  危险边框色-2：朴素
+  '--tv-color-act-danger-border-light-hover': 'var(--tv-base-color-error-1)', // #fff1f0  危险hover边框色
+  '--tv-color-act-danger-border-light-active': 'var(--tv-base-color-error-1)', // #fff1f0  危险active边框色
 
-  /**
-   * 2.8 行高
-   * TinyNG只有一个1.5倍的行高,其余行高抽出来是为了适配AUI，但是全局都是1.5倍行高可以保持风格统一
-   */
+  /* 信息-info */
+  '--tv-color-act-info-text': 'var(--tv-base-color-info-6)', // #1476ff 信息文本色-1（信息主色）：朴素/幽灵/纯文本/链接
+  '--tv-color-act-info-text-hover': 'var(--tv-base-color-info-6)', // #1476ff 信息hover文本色-1
+  '--tv-color-act-info-text-active': 'var(--tv-base-color-info-6)', // #1476ff 信息active文本色-1
 
-  '--ti-common-line-height-number': '1.5', // 文字行高倍数，建议组件中设置行高使用该变量，如有特殊情况，请自行定义
-  '--ti-common-line-height-base': '12px', // NewCssVar 跟字号保持一致
-  '--ti-common-line-height-1': '14px', // NewCssVar
-  '--ti-common-line-height-2': '16px', // NewCssVar
-  '--ti-common-line-height-3': '18px', // NewCssVar
-  '--ti-common-line-height-4': '20px', // NewCssVar
-  '--ti-common-line-height-5': '24px', // NewCssVar
-  '--ti-common-line-height-6': '32px', // NewCssVar
-  '--ti-common-line-height-7': '36px', // NewCssVar
+  '--tv-color-act-info-text-white': 'var(--tv-base-color-common-1)', // #fff 信息文本色-2（白色）：默认
+  '--tv-color-act-info-text-white-hover': 'var(--tv-base-color-common-1)', // #fff 信息hover文本色-2（白色）
+  '--tv-color-act-info-text-white-active': 'var(--tv-base-color-common-1)', // #fff 信息active文本色-2（白色）
 
-  /**
-   * 2.9 间距
-   * 适用于组件中的margin、padding
-   **/
+  '--tv-color-act-info-bg': 'var(--tv-base-color-info-6)', // #1476ff 信息背景色-1（信息主色）：默认
+  '--tv-color-act-info-bg-hover': 'var(--tv-base-color-info-5)', // #4191fa  信息hover背景色-1
+  '--tv-color-act-info-bg-active': 'var(--tv-base-color-info-5)', // #4191fa  信息active背景色-1
 
-  /* 基础间距*/
-  '--ti-common-space-base': '4px',
-  '--ti-common-space-2x': 'calc(var(--ti-common-space-base) * 2)', // 间距-2
-  '--ti-common-space-3x': 'calc(var(--ti-common-space-base) * 3)', // 间距-3
-  '--ti-common-space-4x': 'calc(var(--ti-common-space-base) * 4)', // 间距-4
-  '--ti-common-space-5x': 'calc(var(--ti-common-space-base) * 5)', // 间距-5
-  '--ti-common-space-6x': 'calc(var(--ti-common-space-base) * 6)', // 间距-6
-  '--ti-common-space-8x': 'calc(var(--ti-common-space-base) * 8)', // 间距-7
-  '--ti-common-space-10x': 'calc(var(--ti-common-space-base) * 10)', // 间距-8
+  '--tv-color-act-info-bg-light': 'var(--tv-base-color-info-1)', // #f0f7ff  信息背景色-1（信息主色衍生色）：朴素
+  '--tv-color-act-info-bg-light-hover': 'var(--tv-base-color-info-1)', // #f0f7ff  信息hover背景色-1
+  '--tv-color-act-info-bg-light-active': 'var(--tv-base-color-info-1)', // #f0f7ff  信息active背景色-1
 
-  /* 其他间距 */
-  '--ti-common-space-0': '0px', // 其他间距-1
-  '--ti-common-space-1': '1px', // 其他间距-2
-  '--ti-common-space-6': '6px', // 其他间距-3
-  '--ti-common-space-10': '10px', // 其他间距-4
-  '--ti-common-dropdown-gap': '2px', // NewCssVar 下拉面板距离上部输入框的间距
+  '--tv-color-act-info-border': 'var(--tv-base-color-info-6)', // #1476ff 信息边框色-1：默认 / 幽灵
+  '--tv-color-act-info-border-hover': 'var(--tv-base-color-info-5)', // #4191fa  信息hover边框色-1.1
+  '--tv-color-act-info-border-active': 'var(--tv-base-color-info-5)', // #4191fa  信息active边框色-1.1
+  '--tv-color-act-info-border-hover-1': 'var(--tv-base-color-info-2)', // #deecff 信息hover边框色-1.2：幽灵
+  '--tv-color-act-info-border-active-1': 'var(--tv-base-color-info-2)', // #deecff 信息active边框色-1.2
 
-  /**
-   * 2.10 阴影
-   **/
-  '--ti-common-shadow-none': 'none', // NewCssVar 无阴影
-  '--ti-common-shadow-1-up': '0 -1px 4px 0 rgba(0, 0, 0, 0.1)', // 阴影-1 上
-  '--ti-common-shadow-1-down': '0 1px 4px 0 rgba(0, 0, 0, 0.1)', // 阴影-1 下
-  '--ti-common-shadow-1-left': '-1px 0px 4px 0 rgba(0, 0, 0, 0.1)', // 阴影-1 左
-  '--ti-common-shadow-1-right': '1px 0px 4px 0 rgba(0, 0, 0, 0.1)', // 阴影-1 右
-  '--ti-common-shadow-2-up': '0 -2px 8px 0 rgba(0, 0, 0, 0.2)', // 阴影-2 上
-  '--ti-common-shadow-2-down': '0 2px 8px 0 rgba(0, 0, 0, 0.2)', // 阴影-2 下
-  '--ti-common-shadow-2-left': '-2px 0 8px 0 rgba(238, 10, 10, 0.2)', // 阴影-2 左
-  '--ti-common-shadow-2-right': '2px 0 8px 0 rgba(252, 5, 5, 0.2)', // 阴影-2 右
-  '--ti-common-shadow-3-up': '0 -4px 16px 0 rgba(0, 0, 0, 0.2)', // 阴影-3 上
-  '--ti-common-shadow-3-down': '0 4px 16px 0 rgba(0, 0, 0, 0.2)', // 阴影-3 下
-  '--ti-common-shadow-3-left': '-4px 0 16px 0 rgba(0, 0, 0, 0.2)', // 阴影-3 左
-  '--ti-common-shadow-3-right': '4px 0 16px 0 rgba(0, 0, 0, 0.2)', // 阴影-3 右
-  '--ti-common-shadow-4-up': '0 -8px 40px 0 rgba(0, 0, 0, 0.2)', // 阴影-4 上
-  '--ti-common-shadow-4-down': '0 8px 40px 0 rgba(0, 0, 0, 0.2)', // 阴影-4 下
-  '--ti-common-shadow-4-left': '-8px 0 40px 0 rgba(0, 0, 0, 0.2)', // 阴影-4 左
-  '--ti-common-shadow-4-right': '8px 0 40px 0 rgba(0, 0, 0, 0.2)', // 阴影-4 右
+  '--tv-color-act-info-border-light': 'var(--tv-base-color-info-2)', // #deecff 信息边框色-2：朴素
+  '--tv-color-act-info-border-light-hover': 'var(--tv-base-color-info-1)', // #f0f7ff  信息hover边框色
+  '--tv-color-act-info-border-light-active': 'var(--tv-base-color-info-1)', // #f0f7ff  信息active边框色
 
-  /* 提示类阴影*/
-  '--ti-common-shadow-error': '0 1px 3px 0 rgba(199, 54, 54, 0.25)', // 错误
-  '--ti-common-shadow-warn': '0 1px 3px 0 rgba(204, 100, 20, 0.25)', // 告警
-  '--ti-common-shadow-prompt': '0 1px 3px 0 rgba(70, 94, 184, 0.25)', // 提示
-  '--ti-common-shadow-success': '0 1px 3px 0 rgba(39, 176, 128, 0.25)', // 成功
+  /** 2.4 文本色 **/
+  '--tv-color-text': 'var(--tv-base-color-common-11)', // #191919 一级文本色-正文主色，重要信息、标题颜色、输入类文本颜色、导航栏文字图标
+  '--tv-color-text-secondary': 'var(--tv-base-color-common-9)', // #595959  二级文本色-次要信息
+  '--tv-color-text-weaken': 'var(--tv-base-color-common-8)', // #808080 三级文本色-弱化信息、说明文字
+  '--tv-color-text-placeholder': 'var(--tv-base-color-common-8)', // #808080 占位文本色
+  '--tv-color-text-disabled': 'var(--tv-base-color-common-7)', // #c2c2c2  禁用文本色
+  '--tv-color-text-active': 'var(--tv-base-color-brand-6)', // #1476ff 选中文本色 / 文本高亮色（搜索关键字高亮）
+  '--tv-color-text-important': 'var(--tv-base-color-common-11)', // #191919 重要文本色-文本_金额
+  '--tv-color-text-white': 'var(--tv-base-color-common-1)', // #fff 深色背景上-文本色
+  '--tv-color-text-link': 'var(--tv-base-color-brand-6)', // #1476ff 链接色
+  '--tv-color-text-link-hover': 'var(--tv-base-color-brand-6)', // #1476ff 链接悬浮色
 
-  /**
-   * 2.11 字体
-   **/
-  '--ti-common-font-family':
+  /** 2.5 图标色 **/
+  '--tv-color-icon': 'var(--tv-base-color-common-8)', // #808080 默认图标色
+  '--tv-color-icon-hover': 'var(--tv-base-color-common-11)', // #191919 图标悬浮色
+  '--tv-color-icon-active': 'var(--tv-base-color-common-11)', // #191919 图标激活色
+  '--tv-color-icon-disabled': 'var(--tv-base-color-common-7)', // #c2c2c2  图标禁用色
+  '--tv-color-icon-control': 'var(--tv-base-color-brand)', // #191919 图标按钮 / 图标+文本按钮图标色,主要在按钮场景（稳定态图标色， hover时不用变化）
+  '--tv-color-icon-control-active': 'var(--tv-base-color-brand-6)', // #1476ff 控件图标激活色，主要在checkbox、radio图标激活场景
+  '--tv-color-icon-control-disabled': 'var(--tv-base-color-common-6)', // #1476ff 控件图标禁用色，主要在checkbox、radio图标激活场景
+  '--tv-color-icon-white': 'var(--tv-base-color-common-1)', // #fff 深色背景白色图标
+  '--tv-color-icon-link': 'var(--tv-base-color-brand-6)', // #1476ff 链接图标色
+  '--tv-color-icon-warn-secondary': 'var(--tv-base-color-warn-secondary-1)', // #ffb700 次要警告图标色 / 评分组件rate-图标色/状态图标-异常
+
+  /** 2.6 背景色 **/
+
+  /* 2.6.1 常态 */
+  '--tv-color-bg': 'var(--tv-base-color-common-3)', // #f5f5f5  通用背景色 /选块的默认背景颜色、滑块手柄的背景颜色/表格表头/穿梭框头部背景颜色/下拉搜索的背景、折叠面板背景色
+  '--tv-color-bg-primary': 'var(--tv-base-color-brand)', // #191919 主要背景色（品牌色）：slider/step/流程图
+  '--tv-color-bg-secondary': 'var(--tv-base-color-common-1)', // #fff 次要背景色（白色）：// 输入框背景/默认按钮背景/折叠面板头部背景色
+  '--tv-color-bg-control': 'var(--tv-base-color-common-7)', // #c2c2c2 单选/复选/开关/滑块默认背景色
+  '--tv-color-bg-control-unactive': 'var(--tv-base-color-common-7)', // #c2c2c2  开关组件-关闭状态-背景色
+  '--tv-color-bg-gray-1': 'var(--tv-base-color-common-2)', // #fafafa 灰色背景-1：灰色卡片背景色/表格下展背景色
+  '--tv-color-bg-gray-2': 'var(--tv-base-color-common-5)', // #e6e6e6 灰色背景-2灰色标签背景色
+  '--tv-color-bg-header': 'var(--tv-base-color-common-4)', // #f0f0f0 表头背景色(如果只有表格使用，就转成组件级变量）
+
+  /* 2.6.2 禁用 */
+  '--tv-color-bg-disabled': 'var(--tv-base-color-common-4)', // #f0f0f0 禁用背景色
+  '--tv-color-bg-disabled-control-checked': 'var(--tv-base-color-common-6)', // #dbdbdb 深色背景禁用色，控件选中状态下的禁用背景色
+  '--tv-color-bg-disabled-control-unactive': 'var(--tv-base-color-common-6)', // #dbdbdb 开关组件“关”禁用背景色
+  '--tv-color-bg-disabled-control-active': 'var(--tv-base-color-brand-3)', // #b3d6ff  深色背景禁用色，开关组件“开”禁用背景色
+
+  /* 2.6.3 悬浮 */
+  '--tv-color-bg-hover': 'var(--tv-base-color-common-3)', // #f5f5f5 浅背景-悬浮色
+  '--tv-color-bg-hover-primary': 'var(--tv-base-color-common-9)', // #595959 一级tab页签背景-悬浮色 /分页hover背景颜色 /灰色悬浮背景色：表格悬浮、下拉悬浮、左侧导航悬浮
+  '--tv-color-bg-hover-secondary': 'var(--tv-base-color-common-1)', // #fff 次要背景色悬浮色 / 穿梭框头部/折叠面板背景色
+  '--tv-color-bg-hover-1': 'var(--tv-base-color-brand-2)', // #deecff  浅蓝色场景：悬浮背景色-日期悬浮 /选块悬浮态背景色
+  '--tv-color-bg-hover-3': 'var(--tv-base-color-common-5)', // #e6e6e6 轮播箭头背景悬浮色
+  '--tv-color-bg-hover-4': 'var(--tv-base-color-brand-1)', // #f0f7ff 悬浮背景色
+
+  /* 2.6.4 active/选中 */
+  '--tv-color-bg-active': 'var(--tv-base-color-common-3)', // #f5f5f5  分页选中背景色/左侧导航选中背景色
+  '--tv-color-bg-active-control': 'var(--tv-base-color-brand-6)', // #1476ff 主色蓝，单选/复选选中背景色、开关开的背景色、选块点击背景色、滑块选中背景色、价格曲线、区域选择选中的背景色
+  '--tv-color-bg-active-primary': 'var(--tv-base-color-brand)', // #191919 品牌色，锚点-当前位置的圆点背景色/leftmenuthin左侧导航收起图标选中的背景色、NPS评分选中背景色
+  '--tv-color-bg-active-secondary': 'var(--tv-base-color-common-1)', // #fff 次要背景色active色/下拉选中的背景色/一级tab页签背景-选中色/树控件选中背景颜色
+  '--tv-color-bg-active-emphasize': 'var(--tv-base-color-brand-2)', // #deecff 时间选择选中背景色
+  '--tv-color-bg-active-emphasize-light': 'var(--tv-base-color-brand-1)', // #f0f7ff 表格选中背景色
+
+  /** 2.7 边框色/分割线颜色 **/
+
+  /* 2.7.1 边框 */
+  '--tv-color-border': 'var(--tv-base-color-common-7)', // #c2c2c2  线条-正常色
+  '--tv-color-border-hover': 'var(--tv-base-color-brand)', // #191919 线条悬浮色
+  '--tv-color-border-active': 'var(--tv-base-color-brand)', // #191919 线条active色
+  '--tv-color-border-active-control': 'var(--tv-base-color-brand-6)', //  #1476ff 主色蓝，单选/复选选中的边框色
+  '--tv-color-border-disabled': 'var(--tv-base-color-common-6)', // #dbdbdb 线条禁用色
+  '--tv-color-border-secondary': 'var(--tv-base-color-common-9)', // #595959 线条-次要色：次要按钮边框默认色
+
+  /* 2.7.2 分割线 */
+  '--tv-color-border-divider': 'var(--tv-base-color-common-4)', // #f0f0f0 分割线1（较长分割线场景）
+  '--tv-color-border-divider-short': 'var(--tv-base-color-common-6)', // #dbdbdb 分割线2（较短分割线场景）
+
+  /**  3. 字体变量 **/
+
+  /* 3.1 字体家族 -- 【组件内不要指定】 */
+  '--tv-font-family':
+    "'Helvetica', 'Arial', 'PingFangSC-Regular', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Microsoft JhengHei'", // 默认中文
+  '--tv-font-family-1': "'Arial', 'San Francisco', 'Helvetica'", // 数字 / 英文
+
+  /* 3.2 字号 */
+  '--tv-font-size-sm': '12px', // 辅助文本
+  '--tv-font-size-md': '14px', // 正文，默认字体尺寸
+  '--tv-font-size-lg': '16px',
+  '--tv-font-size-xl': '18px',
+  '--tv-font-size-xxl': '20px',
+
+  '--tv-font-size-heading-xs': '16px', // 卡片标题
+  '--tv-font-size-heading-sm': '18px', // 页面标题
+  '--tv-font-size-heading-md': '20px', // 弹窗标题、数字
+  '--tv-font-size-heading-lg': '24px', // 数字、面额
+  '--tv-font-size-heading-xl': '32px', // 数字、面额
+
+  /** 3.3 行高 */
+
+  '--tv-line-height-number': '1.5',
+
+  /* 3.4 字重 */
+  '--tv-font-weight-thin': '200',
+  '--tv-font-weight-regular': '400', // 默认值：nomal
+  '--tv-font-weight-bold': '600',
+
+  /** 4. 圆角变量 **/
+  '--tv-border-radius-xs': '2px',
+  '--tv-border-radius-sm': '4px',
+  '--tv-border-radius-md': '6px',
+  '--tv-border-radius-lg': '8px',
+  '--tv-border-radius-round': '999px', // 50% 会造成椭圆，避免使用。 999px是 tiny3的做法。
+
+  /** 5. 边框  **/
+  '--tv-border-width': '1px',
+
+  /** 6. 间距变量 space  ----margin、padding、top、 left 、 right、bottom **/
+  '--tv-space-base': '4px',
+  '--tv-space-xs': '2px',
+  '--tv-space-sm': 'var(--tv-space-base)',
+  '--tv-space-md': 'calc(var(--tv-space-base) * 2)',
+  '--tv-space-lg': 'calc(var(--tv-space-base) * 3)',
+  '--tv-space-xl': 'calc(var(--tv-space-base) * 4)',
+
+  /** 7. 尺寸变量 size **/
+
+  /** 尺寸系数 calc */
+  '--tv-size-base': '4px',
+
+  /** 7.1 表单类组件的 height */
+  '--tv-size-height-xs': '24px', // mini 尺寸
+  '--tv-size-height-sm': '28px', // small 尺寸
+  '--tv-size-height-md': '32px', // medium 尺寸 - 默认
+  '--tv-size-height-lg': '40px', // large 尺寸
+  '--tv-size-height-xl': '48px', //  xLarge 尺寸
+
+  /** 7.2 图标大小 width, height **/
+  '--tv-icon-size': '16px',
+
+  /** 8. 阴影变量 box-shadow **/
+  '--tv-shadow-0': '0 4px 16px 0 rgba(0, 0, 0, 0.08)', //  页面布局容器组件（layout-section）阴影
+  '--tv-shadow-1': '0 0 0 0 rgba(0, 0, 0, 0)', //  页面布局容器组件（layout-section）阴影
+
+  '--tv-shadow-1-up': '0 -1px 4px 0 rgba(0, 0, 0, 0.08)', // 购买浮层
+  '--tv-shadow-1-down': '0 1px 4px 0 rgba(0, 0, 0, 0.08)', // 页面卡片、滑块、顶部导航
+  '--tv-shadow-1-left': '-1px 0 4px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-1-right': '1px 0 4px 0 rgba(0, 0, 0, 0.08)', // 手风琴（leftmenu）
+
+  '--tv-shadow-2-up': '0 -2px 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-2-down': '0 2px 12px 0 rgba(0, 0, 0, 0.16)', // tips提示、扩展视图
+  '--tv-shadow-2-left': '-2px 0 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-2-right': '2px 0 12px 0 rgba(0, 0, 0, 0.16)',
+
+  '--tv-shadow-3-up': '0 -4px 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-3-down': '0 4px 16px 0 rgba(0, 0, 0, 0.08)', // 卡片hover/选中、下拉面板
+  '--tv-shadow-3-left': '-4px 0 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-3-right': '4px 0 16px 0 rgba(0, 0, 0, 0.08)',
+
+  '--tv-shadow-4-up': '0 -8px 24px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-4-down': '0 8px 24px 0 rgba(0, 0, 0, 0.16)', // 弹窗、气泡确认框
+  '--tv-shadow-4-left': '-8px 0 24px 0 rgba(0, 0, 0, 0.16)', // 右侧抽屉
+  '--tv-shadow-4-right': '8px 0 24px 0 rgba(0, 0, 0, 0.16)',
+
+  /** 9. 滚动条变量 **/
+  '--tv-size-scrollbar-width': '8px', // 滚动条宽度
+  '--tv-size-scrollbar-height': '80px', // 滚动条高度
+  '--tv-border-radius-scrollbar-thumb': '4px', // 滑块圆角
+  '--tv-color-bg-scrollbar-thumb': 'var(--tv-base-color-common-6)', // #dbdbdb 滑块背景色
+  '--tv-color-bg-scrollbar-thumb-hover': 'var(--tv-base-color-common-6)', // #dbdbdb 滑块hover背景色
+  '--tv-color-bg-scrollbar-thumb-active': 'var(--tv-base-color-common-6)', // #dbdbdb 滑块active背景色
+  '--tv-color-bg-scrollbar-track': 'var(--tv-base-color-common-1)' // #fff 轨道背景色
+}
+
+export const mapVar = {
+  '--tv-color-success-text': '#5cb300',
+  '--tv-color-success-text-primary': '#191919',
+  '--tv-color-success-text-white': '#ffffff',
+  '--tv-color-success-bg': '#5cb300',
+  '--tv-color-success-bg-light': '#e6f2d5',
+  '--tv-color-success-bg-white': '#ffffff',
+  '--tv-color-success-border': '#5cb300',
+  '--tv-color-success-border-light': '#e6f2d5',
+  '--tv-color-success-icon': '#5cb300',
+  '--tv-color-error-text': '#f23030',
+  '--tv-color-error-text-primary': '#191919',
+  '--tv-color-error-text-white': '#ffffff',
+  '--tv-color-error-bg': '#f23030',
+  '--tv-color-error-bg-light': '#fce3e1',
+  '--tv-color-error-bg-white': '#ffffff',
+  '--tv-color-error-border': '#f23030',
+  '--tv-color-error-border-light': '#fce3e1',
+  '--tv-color-error-icon': '#f23030',
+  '--tv-color-warn-text': '#ff8800',
+  '--tv-color-warn-text-primary': '#191919',
+  '--tv-color-warn-text-white': '#ffffff',
+  '--tv-color-warn-bg': '#ff8800',
+  '--tv-color-warn-bg-light': '#ffebd1',
+  '--tv-color-warn-bg-white': '#ffffff',
+  '--tv-color-warn-border': '#ff8800',
+  '--tv-color-warn-border-light': '#ffebd1',
+  '--tv-color-warn-icon': '#ff8800',
+  '--tv-color-info-text': '#1476ff',
+  '--tv-color-info-text-primary': '#191919',
+  '--tv-color-info-text-white': '#ffffff',
+  '--tv-color-info-bg': '#1476ff',
+  '--tv-color-info-bg-light': '#deecff',
+  '--tv-color-info-bg-white': '#ffffff',
+  '--tv-color-info-border': '#1476ff',
+  '--tv-color-info-border-light': '#deecff',
+  '--tv-color-info-icon': '#1476ff',
+  '--tv-color-act-primary-text': '#191919',
+  '--tv-color-act-primary-text-hover': '#191919',
+  '--tv-color-act-primary-text-active': '#191919',
+  '--tv-color-act-primary-text-white': '#ffffff',
+  '--tv-color-act-primary-text-white-hover': '#ffffff',
+  '--tv-color-act-primary-text-white-active': '#ffffff',
+  '--tv-color-act-primary-bg': '#191919',
+  '--tv-color-act-primary-bg-hover': '#595959',
+  '--tv-color-act-primary-bg-active': '#595959',
+  '--tv-color-act-primary-bg-white': '#ffffff',
+  '--tv-color-act-primary-bg-white-hover': '#ffffff',
+  '--tv-color-act-primary-bg-white-active': '#ffffff',
+  '--tv-color-act-primary-border': '#191919',
+  '--tv-color-act-primary-border-hover': '#595959',
+  '--tv-color-act-primary-border-active': '#595959',
+  '--tv-color-act-primary-border-light': '#595959',
+  '--tv-color-act-primary-border-light-hover': '#ffffff',
+  '--tv-color-act-primary-border-light-active': '#ffffff',
+  '--tv-color-act-primary-border-light-hover-1': '#c2c2c2',
+  '--tv-color-act-primary-border-light-active-1': '#c2c2c2',
+  '--tv-color-act-success-text': '#5cb300',
+  '--tv-color-act-success-text-hover': '#5cb300',
+  '--tv-color-act-success-text-active': '#5cb300',
+  '--tv-color-act-success-text-white': '#ffffff',
+  '--tv-color-act-success-text-white-hover': '#ffffff',
+  '--tv-color-act-success-text-white-active': '#ffffff',
+  '--tv-color-act-success-bg': '#5cb300',
+  '--tv-color-act-success-bg-hover': '#7dcc29',
+  '--tv-color-act-success-bg-active': '#7dcc29',
+  '--tv-color-act-success-bg-light': '#edf7df',
+  '--tv-color-act-success-bg-light-hover': '#edf7df',
+  '--tv-color-act-success-bg-light-active': '#edf7df',
+  '--tv-color-act-success-border': '#5cb300',
+  '--tv-color-act-success-border-hover': '#7dcc29',
+  '--tv-color-act-success-border-active': '#7dcc29',
+  '--tv-color-act-success-border-hover-1': '#daf2bb',
+  '--tv-color-act-success-border-active-1': '#daf2bb',
+  '--tv-color-act-success-border-light': '#daf2bb',
+  '--tv-color-act-success-border-light-hover': '#edf7df',
+  '--tv-color-act-success-border-light-active': '#edf7df',
+  '--tv-color-act-warning-text': '#ff8800',
+  '--tv-color-act-warning-text-hover': '#ff8800',
+  '--tv-color-act-warning-text-active': '#ff8800',
+  '--tv-color-act-warning-text-white': '#ffffff',
+  '--tv-color-act-warning-text-white-hover': '#ffffff',
+  '--tv-color-act-warning-text-white-active': '#ffffff',
+  '--tv-color-act-warning-bg': '#ff8800',
+  '--tv-color-act-warning-bg-hover': '#ff9a2e',
+  '--tv-color-act-warning-bg-active': '#ff9a2e',
+  '--tv-color-act-warning-bg-light': '#fff4e8',
+  '--tv-color-act-warning-bg-light-hover': '#fff4e8',
+  '--tv-color-act-warning-bg-light-active': '#fff4e8',
+  '--tv-color-act-warning-border': '#ff8800',
+  '--tv-color-act-warning-border-hover': '#ff9a2e',
+  '--tv-color-act-warning-border-active': '#ff9a2e',
+  '--tv-color-act-warning-border-hover-1': '#ffebd1',
+  '--tv-color-act-warning-border-active-1': '#ffebd1',
+  '--tv-color-act-warning-border-light': '#ffebd1',
+  '--tv-color-act-warning-border-light-hover': '#fff4e8',
+  '--tv-color-act-warning-border-light-active': '#fff4e8',
+  '--tv-color-act-danger-text': '#f23030',
+  '--tv-color-act-danger-text-hover': '#f23030',
+  '--tv-color-act-danger-text-active': '#f23030',
+  '--tv-color-act-danger-text-white': '#ffffff',
+  '--tv-color-act-danger-text-white-hover': '#ffffff',
+  '--tv-color-act-danger-text-white-active': '#ffffff',
+  '--tv-color-act-danger-bg': '#f23030',
+  '--tv-color-act-danger-bg-hover': '#f76360',
+  '--tv-color-act-danger-bg-active': '#f76360',
+  '--tv-color-act-danger-bg-light': '#fff1f0',
+  '--tv-color-act-danger-bg-light-hover': '#fff1f0',
+  '--tv-color-act-danger-bg-light-active': '#fff1f0',
+  '--tv-color-act-danger-border': '#f23030',
+  '--tv-color-act-danger-border-hover': '#f76360',
+  '--tv-color-act-danger-border-active': '#f76360',
+  '--tv-color-act-danger-border-hover-1': '#fce2e0',
+  '--tv-color-act-danger-border-active-1': '#fce2e0',
+  '--tv-color-act-danger-border-light': '#fce2e0',
+  '--tv-color-act-danger-border-light-hover': '#fff1f0',
+  '--tv-color-act-danger-border-light-active': '#fff1f0',
+  '--tv-color-act-info-text': '#1476ff',
+  '--tv-color-act-info-text-hover': '#1476ff',
+  '--tv-color-act-info-text-active': '#1476ff',
+  '--tv-color-act-info-text-white': '#ffffff',
+  '--tv-color-act-info-text-white-hover': '#ffffff',
+  '--tv-color-act-info-text-white-active': '#ffffff',
+  '--tv-color-act-info-bg': '#1476ff',
+  '--tv-color-act-info-bg-hover': '#4191fa',
+  '--tv-color-act-info-bg-active': '#4191fa',
+  '--tv-color-act-info-bg-light': '#f0f7ff',
+  '--tv-color-act-info-bg-light-hover': '#f0f7ff',
+  '--tv-color-act-info-bg-light-active': '#f0f7ff',
+  '--tv-color-act-info-border': '#1476ff',
+  '--tv-color-act-info-border-hover': '#4191fa',
+  '--tv-color-act-info-border-active': '#4191fa',
+  '--tv-color-act-info-border-hover-1': '#deecff',
+  '--tv-color-act-info-border-active-1': '#deecff',
+  '--tv-color-act-info-border-light': '#deecff',
+  '--tv-color-act-info-border-light-hover': '#f0f7ff',
+  '--tv-color-act-info-border-light-active': '#f0f7ff',
+  '--tv-color-text': '#191919',
+  '--tv-color-text-secondary': '#595959',
+  '--tv-color-text-weaken': '#808080',
+  '--tv-color-text-placeholder': '#808080',
+  '--tv-color-text-disabled': '#c2c2c2',
+  '--tv-color-text-active': '#1476ff',
+  '--tv-color-text-important': '#191919',
+  '--tv-color-text-white': '#ffffff',
+  '--tv-color-text-link': '#1476ff',
+  '--tv-color-text-link-hover': '#1476ff',
+  '--tv-color-icon': '#808080',
+  '--tv-color-icon-hover': '#191919',
+  '--tv-color-icon-active': '#191919',
+  '--tv-color-icon-disabled': '#c2c2c2',
+  '--tv-color-icon-control': '#191919',
+  '--tv-color-icon-control-active': '#1476ff',
+  '--tv-color-icon-control-disabled': '#dbdbdb',
+  '--tv-color-icon-white': '#ffffff',
+  '--tv-color-icon-link': '#1476ff',
+  '--tv-color-icon-warn-secondary': '#ffb700',
+  '--tv-color-bg': '#f5f5f5',
+  '--tv-color-bg-primary': '#191919',
+  '--tv-color-bg-secondary': '#ffffff',
+  '--tv-color-bg-control': '#c2c2c2',
+  '--tv-color-bg-control-unactive': '#c2c2c2',
+  '--tv-color-bg-gray-1': '#fafafa',
+  '--tv-color-bg-gray-2': '#e6e6e6',
+  '--tv-color-bg-header': '#f0f0f0',
+  '--tv-color-bg-disabled': '#f0f0f0',
+  '--tv-color-bg-disabled-control-checked': '#dbdbdb',
+  '--tv-color-bg-disabled-control-unactive': '#dbdbdb',
+  '--tv-color-bg-disabled-control-active': '#b3d6ff',
+  '--tv-color-bg-hover': '#f5f5f5',
+  '--tv-color-bg-hover-primary': '#595959',
+  '--tv-color-bg-hover-secondary': '#ffffff',
+  '--tv-color-bg-hover-1': '#deecff',
+  '--tv-color-bg-hover-3': '#e6e6e6',
+  '--tv-color-bg-hover-4': '#f0f7ff',
+  '--tv-color-bg-active': '#f5f5f5',
+  '--tv-color-bg-active-control': '#1476ff',
+  '--tv-color-bg-active-primary': '#191919',
+  '--tv-color-bg-active-secondary': '#ffffff',
+  '--tv-color-bg-active-emphasize': '#deecff',
+  '--tv-color-bg-active-emphasize-light': '#f0f7ff',
+  '--tv-color-border': '#c2c2c2',
+  '--tv-color-border-hover': '#191919',
+  '--tv-color-border-active': '#191919',
+  '--tv-color-border-active-control': '#1476ff',
+  '--tv-color-border-disabled': '#dbdbdb',
+  '--tv-color-border-secondary': '#595959',
+  '--tv-color-border-divider': '#f0f0f0',
+  '--tv-color-border-divider-short': '#dbdbdb',
+  '--tv-font-family':
     "'Helvetica', 'Arial', 'PingFangSC-Regular', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Microsoft JhengHei'",
-
-  /**
-   * 2.12 字号
-   **/
-  '--ti-common-font-size-base': '12px', // NewCssVar 正文-常规
-  '--ti-common-font-size-1': '14px', // NewCssVar 标题-小
-  '--ti-common-font-size-2': '16px', // NewCssVar 标题-中
-  '--ti-common-font-size-3': '18px', // NewCssVar 标题-大
-  '--ti-common-font-size-4': '20px', // NewCssVar 字号-4
-  '--ti-common-font-size-5': '24px', // NewCssVar 字号-5
-  '--ti-common-font-size-6': '32px', // NewCssVar 字号-6
-  '--ti-common-font-size-7': '36px', // NewCssVar 字号-7
-
-  /**
-   * 2.13 字重
-   **/
-  '--ti-common-font-weight-1': '100', // 极细
-  '--ti-common-font-weight-2': '200', // 纤细
-  '--ti-common-font-weight-3': '300', // 细体
-  '--ti-common-font-weight-4': 'normal', // 常规
-  '--ti-common-font-weight-5': '500', // 中等
-  '--ti-common-font-weight-6': '600', // 半粗
-  '--ti-common-font-weight-7': 'bold', // 粗体
-  '--ti-common-font-weight-8': '800', // 中黑
-  '--ti-common-font-weight-9': '900', // 黑体
-  '--ti-common-font-weight-bold': '700', // NewCssVar
-
-  /**
-   * 2.14 线颜色
-   * 用于边框，分割线等的颜色使用
-   **/
-  '--ti-common-color-line-normal': 'var(--ti-base-color-common-2)',
-  '--ti-common-color-line-hover': 'var(--ti-base-color-common-5)',
-  '--ti-common-color-line-active': 'var(--ti-base-color-brand-6)',
-  '--ti-common-color-line-disabled': 'var(--ti-base-color-common-1)',
-  '--ti-common-color-line-dividing': 'var(--ti-base-color-common-1)', //分割线颜色
-  /* 虚线 */
-  '--ti-common-color-dash-line-normal': 'var(--ti-base-color-common-5)',
-  '--ti-common-color-dash-line-hover': 'var(--ti-base-color-brand-7)',
-  '--ti-common-color-border': 'var(--ti-base-color-common-2)', // NewCssVar 待整改后删除
-  '--ti-common-color-border-hover': 'var(--ti-base-color-common-5)', // NewCssVar 待整改后删除
-
-  /**
-   * 2.15 线粗细
-   **/
-  '--ti-common-border-weight-normal': '1px', // 常规
-  '--ti-common-border-weight-1': '2px', // 较粗
-  '--ti-common-border-weight-2': '3px', // 粗
-
-  /**
-   * 2.16 线样式
-   **/
-  '--ti-common-border-style-dashed': 'dashed', // 虚线
-  '--ti-common-border-style-dotted': 'dotted', // 点线
-  '--ti-common-border-style-solid': 'solid', // 实线
-
-  /**
-   * 2.17 圆角
-   **/
-  '--ti-common-border-radius-normal': '2px', // 常规
-  '--ti-common-border-radius-0': '0px', // 直角
-  '--ti-common-border-radius-1': '4px', // 圆角-1
-  '--ti-common-border-radius-2': '8px', // 圆角-2
-  '--ti-common-border-radius-3': '50%', // 圆形
-
-  /**
-   * 2.18 尺寸
-   **/
-  '--ti-common-size-base': '4px', // 基础尺寸
-  '--ti-common-size-2x': 'calc(var(--ti-common-size-base) * 2)', // 尺寸-2
-  '--ti-common-size-3x': 'calc(var(--ti-common-size-base) * 3)', // 尺寸-3
-  '--ti-common-size-4x': 'calc(var(--ti-common-size-base) * 4)', // 尺寸-4
-  '--ti-common-size-5x': 'calc(var(--ti-common-size-base) * 5)', // 尺寸-5
-  '--ti-common-size-6x': 'calc(var(--ti-common-size-base) * 6)', // 尺寸-6
-  '--ti-common-size-7x': 'calc(var(--ti-common-size-base) * 7)', // 尺寸-7
-  '--ti-common-size-8x': 'calc(var(--ti-common-size-base) * 8)', // 尺寸-8
-  '--ti-common-size-9x': 'calc(var(--ti-common-size-base) * 9)', // 尺寸-9
-  '--ti-common-size-10x': 'calc(var(--ti-common-size-base) * 10)', // 尺寸-10
-  '--ti-common-size-11x': 'calc(var(--ti-common-size-base) * 11)', // 尺寸-11
-  '--ti-common-size-12x': 'calc(var(--ti-common-size-base) * 12)', // 尺寸-12
-  '--ti-common-size-13x': 'calc(var(--ti-common-size-base) * 13)', // 尺寸-13
-  '--ti-common-size-14x': 'calc(var(--ti-common-size-base) * 14)', // 尺寸-14
-  '--ti-common-size-15x': 'calc(var(--ti-common-size-base) * 15)', // 尺寸-15
-  '--ti-common-size-16x': 'calc(var(--ti-common-size-base) * 16)', // 尺寸-16
-  '--ti-common-size-17x': 'calc(var(--ti-common-size-base) * 17)', // 尺寸-17
-  '--ti-common-size-18x': 'calc(var(--ti-common-size-base) * 18)', // 尺寸-18
-  '--ti-common-size-19x': 'calc(var(--ti-common-size-base) * 19)', // 尺寸-19
-  '--ti-common-size-20x': 'calc(var(--ti-common-size-base) * 20)', // 尺寸-20
-  '--ti-common-size-21x': 'calc(var(--ti-common-size-base) * 21)', // 尺寸-21
-  '--ti-common-size-22x': 'calc(var(--ti-common-size-base) * 22)', // 尺寸-22
-  '--ti-common-size-23x': 'calc(var(--ti-common-size-base) * 23)', // 尺寸-23
-  '--ti-common-size-24x': 'calc(var(--ti-common-size-base) * 24)', // 尺寸-24
-  '--ti-common-size-25x': 'calc(var(--ti-common-size-base) * 25)', // 尺寸-25
-  '--ti-common-size-26x': 'calc(var(--ti-common-size-base) * 26)', // 尺寸-26
-  '--ti-common-size-27x': 'calc(var(--ti-common-size-base) * 27)', // 尺寸-27
-  '--ti-common-size-28x': 'calc(var(--ti-common-size-base) * 28)', // 尺寸-28
-  '--ti-common-size-29x': 'calc(var(--ti-common-size-base) * 29)', // 尺寸-29
-  '--ti-common-size-30x': 'calc(var(--ti-common-size-base) * 30)', // 尺寸-30
-  '--ti-common-size-31x': 'calc(var(--ti-common-size-base) * 31)', // 尺寸-31
-  '--ti-common-size-32x': 'calc(var(--ti-common-size-base) * 32)', // 尺寸-32
-  '--ti-common-size-33x': 'calc(var(--ti-common-size-base) * 33)', // 尺寸-33
-  '--ti-common-size-34x': 'calc(var(--ti-common-size-base) * 34)', // 尺寸-34
-  '--ti-common-size-35x': 'calc(var(--ti-common-size-base) * 35)', // 尺寸-35
-  '--ti-common-size-36x': 'calc(var(--ti-common-size-base) * 36)', // 尺寸-36
-  '--ti-common-size-37x': 'calc(var(--ti-common-size-base) * 37)', // 尺寸-37
-  '--ti-common-size-38x': 'calc(var(--ti-common-size-base) * 38)', // 尺寸-38
-  '--ti-common-size-39x': 'calc(var(--ti-common-size-base) * 39)', // 尺寸-39
-  '--ti-common-size-40x': 'calc(var(--ti-common-size-base) * 40)', // 尺寸-40
-  '--ti-common-size-41x': 'calc(var(--ti-common-size-base) * 41)', // 尺寸-41
-  '--ti-common-size-42x': 'calc(var(--ti-common-size-base) * 42)', // 尺寸-42
-  '--ti-common-size-43x': 'calc(var(--ti-common-size-base) * 43)', // 尺寸-43
-  '--ti-common-size-44x': 'calc(var(--ti-common-size-base) * 44)', // 尺寸-44
-  '--ti-common-size-45x': 'calc(var(--ti-common-size-base) * 45)', // 尺寸-45
-  '--ti-common-size-46x': 'calc(var(--ti-common-size-base) * 46)', // 尺寸-46
-  '--ti-common-size-47x': 'calc(var(--ti-common-size-base) * 47)', // 尺寸-47
-  '--ti-common-size-48x': 'calc(var(--ti-common-size-base) * 48)', // 尺寸-48
-  '--ti-common-size-49x': 'calc(var(--ti-common-size-base) * 49)', // 尺寸-49
-  '--ti-common-size-50x': 'calc(var(--ti-common-size-base) * 50)', // 尺寸-50
-
-  /*  其他尺寸 */
-  '--ti-common-size-0': '0px', // 其他尺寸-1
-  '--ti-common-size-auto': 'auto', // 其他尺寸-2
-
-  /* 以下变量是因为AUI拥有大量的large、medium、normal、minor、samll、mini尺寸， 所以下方是一些抽象尺寸、为了更好的适配AUI (button、tag、alert组件) */
-  '--ti-common-size-width-large': 'var(--ti-common-size-33x)', // NewCssVar
-  '--ti-common-size-width-medium': 'var(--ti-common-size-30x)', // NewCssVar
-  '--ti-common-size-width-normal': 'var(--ti-common-size-20x)', // NewCssVar
-
-  '--ti-common-size-height-large': 'var(--ti-common-size-12x)', // NewCssVar
-  '--ti-common-size-height-medium': 'var(--ti-common-size-10x)', // NewCssVar
-  '--ti-common-size-height-small': 'var(--ti-common-size-8x)', // NewCssVar
-  '--ti-common-size-height-normal': 'var(--ti-common-size-7x)', // NewCssVar
-  '--ti-common-size-height-mini': 'var(--ti-common-size-6x)', // NewCssVar
-
-  /*  滚动条 */
-  '--ti-common-scrollbar-width': '4px',
-  '--ti-common-scrollbar-height': '4px',
-  '--ti-common-scrollbar-track-piece-bg-color': 'var(--ti-base-color-bg-4)',
-  '--ti-common-scrollbar-thumb-bg-color': '#bfbfbf',
-  '--ti-common-scrollbar-thumb-border-radius': '6px',
-  '--ti-common-scrollbar-thumb-hover-bg-color': '#999999',
-  '--ti-common-scrollbar-thumb-active-bg-color': '#999999'
+  '--tv-font-family-1': "'Arial', 'San Francisco', 'Helvetica'",
+  '--tv-font-size-sm': '12px',
+  '--tv-font-size-md': '14px',
+  '--tv-font-size-lg': '16px',
+  '--tv-font-size-xl': '18px',
+  '--tv-font-size-xxl': '20px',
+  '--tv-font-size-heading-xs': '16px',
+  '--tv-font-size-heading-sm': '18px',
+  '--tv-font-size-heading-md': '20px',
+  '--tv-font-size-heading-lg': '24px',
+  '--tv-font-size-heading-xl': '32px',
+  '--tv-line-height-number': '1.5',
+  '--tv-font-weight-thin': '200',
+  '--tv-font-weight-regular': '400',
+  '--tv-font-weight-bold': '600',
+  '--tv-border-radius-xs': '2px',
+  '--tv-border-radius-sm': '4px',
+  '--tv-border-radius-md': '6px',
+  '--tv-border-radius-lg': '8px',
+  '--tv-border-radius-round': '999px',
+  '--tv-border-width': '1px',
+  '--tv-space-base': '4px',
+  '--tv-space-xs': '2px',
+  '--tv-space-sm': '4px',
+  '--tv-space-md': '8px',
+  '--tv-space-lg': '12px',
+  '--tv-space-xl': '16px',
+  '--tv-size-base': '4px',
+  '--tv-size-height-xs': '24px',
+  '--tv-size-height-sm': '28px',
+  '--tv-size-height-md': '32px',
+  '--tv-size-height-lg': '40px',
+  '--tv-size-height-xl': '48px',
+  '--tv-icon-size': '16px',
+  '--tv-shadow-0': '0 4px 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-1': '0 0 0 0 rgba(0, 0, 0, 0)',
+  '--tv-shadow-1-up': '0 -1px 4px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-1-down': '0 1px 4px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-1-left': '-1px 0 4px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-1-right': '1px 0 4px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-2-up': '0 -2px 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-2-down': '0 2px 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-2-left': '-2px 0 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-2-right': '2px 0 12px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-3-up': '0 -4px 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-3-down': '0 4px 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-3-left': '-4px 0 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-3-right': '4px 0 16px 0 rgba(0, 0, 0, 0.08)',
+  '--tv-shadow-4-up': '0 -8px 24px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-4-down': '0 8px 24px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-4-left': '-8px 0 24px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-shadow-4-right': '8px 0 24px 0 rgba(0, 0, 0, 0.16)',
+  '--tv-size-scrollbar-width': '8px',
+  '--tv-size-scrollbar-height': '80px',
+  '--tv-border-radius-scrollbar-thumb': '4px',
+  '--tv-color-bg-scrollbar-thumb': '#dbdbdb',
+  '--tv-color-bg-scrollbar-thumb-hover': '#dbdbdb',
+  '--tv-color-bg-scrollbar-thumb-active': '#dbdbdb',
+  '--tv-color-bg-scrollbar-track': '#ffffff'
 }
