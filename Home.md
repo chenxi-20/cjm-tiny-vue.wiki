@@ -1,1 +1,24 @@
-U2FsdGVkX1%2FOXq8zV2jcgS%2Bxf2PzXLsTAf0%2BR1UO9kNpVY9VYbIxYaA9mH09Id2fw3WSCj7aIZT19QfAAq591A%3D%3D
+<template>
+  <div>
+    <Tabs>
+      <Item name="one" title="one">
+        <div>one</div>
+      </Item>
+      <Item name="two" title="two">
+        <div>two</div>
+      </Item>
+    </Tabs>
+  </div>
+</template>
+
+<script>
+import Tabs from './tabs.vue'
+import Item from './item.vue'
+
+export default {
+  components: {
+    Tabs,
+    Item
+  }
+}
+</script>
